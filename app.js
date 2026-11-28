@@ -1,5 +1,6 @@
 // Paquetes que usamos
 const express = require('express');
+const morgan = require("morgan");
 const ejs = require("ejs");
 const path = require("path");
 const session = require("express-session");
@@ -54,10 +55,7 @@ function isAdmin(req, res, next) {
 }
 
 // Para los logs
-app.use((req, res, next) => {
-  console.log(req.method, req.originalUrl);
-  next(); // Pasamos al siguiente middleware
-})
+app.use(morgan('dev'));
 
 // Configuración de la sesion
 app.use(session({

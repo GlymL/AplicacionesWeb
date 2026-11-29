@@ -28,6 +28,7 @@ function crearGUIdocente(docente){
             <p>Especialidad: ` + docente.especialidad + `</p>
             <p>Telefono: ` + docente.telefono + `</p>
             <p>Estado: ` + docente.activo + `</p>
+            <img src="` + docente.foto + `" alt="Docente `+ docente.id + ` ">
         </div>
     `;
 

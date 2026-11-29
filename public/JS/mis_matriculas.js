@@ -6,6 +6,7 @@ function crearGUIMatricula(matricula){
         <div class="card" data-id="` + matricula.id_matricula + `">
             <h3>` + matricula.nombre_curso + `</h3>
             <p> Fecha de matriculacion: ` + matricula.fecha_matricula + `</p>
+            <p> Nombre del docente: ` + matricula.nombre_docente + `</p>
             <p> Estado: ` + matricula.estado + `</p>
         </div>
     `;

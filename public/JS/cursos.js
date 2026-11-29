@@ -9,7 +9,7 @@ form.onsubmit = async e => {
     const name = document.querySelector("#name").value;
 
     
-    const response = await fetch("/api/cursos?name=" + name, {
+    const response = await fetch("/api/cursos?id=" + name, {
         method: 'GET',
         headers: { 'Content-Type': 'application/json' },
     });
@@ -22,7 +22,7 @@ form.onsubmit = async e => {
 function crearGUICurso(curso){
 
     let html = `
-        <div class="card" data-id="` + curso.id + `">
+        <div class="card" data-id="` + curso.id_curso + `">
             <h3>` + curso.nombre + `</h3>
             <p>` + curso.descripcion + `</p>
             <p>Horario: ` + curso.horario + `</p>
@@ -31,6 +31,8 @@ function crearGUICurso(curso){
             <p>Plazas: ` + curso.plazas + `</p>
             <p>En el aula: ` + curso.id_aula + `</p>
             <p>Estado: ` + curso.estado + `</p>
+            <img src="` + curso.imagen + `" alt="Curso `+ curso.id_curso + ` ">
+            <button class="btn-curso" data-id="` + curso.id_curso + `"> Inscribirse al curso</button>
         </div>
     `;
 
@@ -58,7 +60,7 @@ btn_reiniciar.onclick = async e => {
     try{
         const response = await fetch("/api/cursos", {
             method: 'GET',
-            headers: { 'Content-Type': 'application/json' }
+            headers: { 'Content-Type': 'application/json' },
         });
 
         const data = await response.json();
@@ -73,3 +75,29 @@ btn_reiniciar.onclick = async e => {
         console.log(error.message);
     }
 }
+
+document.addEventListener("click", async (event) => {
+
+    if (event.target.classList.contains("btn-curso")) {
+
+        const id = event.target.dataset.id;
+            try {
+                const response = await fetch(`/api/matriculas`, {
+                method: 'POST',
+                credentials: "include",
+                headers: { 'Content-Type': 'application/json' },
+                body:JSON.stringify({
+                    id_curso: id,
+                })
+            });
+
+            const data = await response.json();
+
+            console.log(data);
+
+        } catch (error) {
+            console.error("Error:", error);
+        }
+    }
+
+});

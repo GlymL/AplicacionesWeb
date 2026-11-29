@@ -11,10 +11,11 @@ router.get("/", async (req, res) => {
     // Comentario para mi. No usar forEach porque no espera a terminar la ejecución, así que si usas forEach asíncrono, sigue ejecutando el código de después sin esperar
     // Se puede hacer un promiseAll, pero me parece más claro de esta manera.
     for (const matricula of matriculas) {
-        const nombre_curso = await pool.query(
-            "SELECT nombre FROM cursos WHERE id_curso = ?", matricula.id_curso);
+        const nombre_curso = await pool.query("SELECT nombre, id_docente FROM cursos WHERE id_curso = ?", matricula.id_curso);
+        const nombre_docente = await pool.query("SELECT nombre FROM docentes WHERE id_docente = ?", nombre_curso[0].id_docente);
 
         matricula.nombre_curso = nombre_curso[0].nombre;
+        matricula.nombre_docente = nombre_docente[0].nombre;
     }
 
 

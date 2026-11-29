@@ -13,8 +13,17 @@
 
     <main>
         <h1>Mis Matrículas</h1>
+
+
+        <div class="listaMatriculas"></div>
+        
     </main>
 
     <%- include('./partials/footer') %>
+
+
+      <script>
+        const matriculas = <%- JSON.stringify(matriculas) %> ;
+    </script>
 </body>
 </html>

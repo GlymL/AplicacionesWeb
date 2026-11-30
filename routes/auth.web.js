@@ -2,13 +2,29 @@ const express = require("express");
 const { pool } = require("../DB/mariadb");
 const router = express.Router();
 
-/*router.get("/signup", async (req, res) => {
+router.get("/signup", async (req, res) => {
     res.status(200).render("signup",
         {
-            titulo: "Signup"
+            titulo: "Signup",
+            css: "login.css",
+            js: "signup.js"
         }
     );
-});*/
+});
+
+router.post("/signup", async (req, res) => {
+    try{
+        const { nombre, email, password, repeat } = req.body;
+        
+        // TODO
+        console.log(nombre, email, password, repeat);
+
+        return res.status(200).json({ ok: true, redirect: "/login" });
+    } catch (error) {
+        console.error("Error en el login:", error);
+        return res.status(500).json({ ok: false, error: "Error interno del servidor" });
+    }
+});
 
 router.get("/login", async (req, res) => {
     res.status(200).render("login",

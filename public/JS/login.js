@@ -6,6 +6,11 @@ form.onsubmit = async e => {
     const email = document.querySelector("#email").value;
     const pass = document.querySelector("#password").value;
 
+    if(email.trim() == "" || pass.trim() == "") {
+        console.log("Poner mensaje de rellenar todos los campos!");
+        return;
+    }
+
     try {
         const response = await fetch("/login", {
             method: 'POST',

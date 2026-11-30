@@ -5,7 +5,7 @@ const router = express.Router();
 
 router.get("/", async (req, res) => {
     // TODO -> recordar cambiar de * a los campos
-    const cursos = await pool.query("SELECT * FROM matriculas");
+    const cursos = await pool.query("SELECT id_matricula, id_usuario, id_curso, fecha_matricula, estado FROM matriculas");
     res.json(cursos);
 })
 
@@ -13,15 +13,15 @@ router.post("/", async (req, res) => {
 
     try{
         // ! TODO comoprobar que la matrícula no exista antes
-    const session = req.session.user;
-    const body = req.body;
-    console.log(session);
-    console.log(body.id_curso);
-    const existe = await pool.query("SELECT id_usuario, id_curso FROM matriculas WHERE id_usuario = ? AND id_curso = ?", [session.id, body.id_curso]);
-    if(existe != undefined)
-        throw new Error("La matricula asociada a este curso ya existe");
+        const session = req.session.user;
+        const body = req.body;
 
-    const cursos = await pool.query("INSERT INTO matriculas (id_usuario, id_curso, fecha_matricula, estado) VALUES (?, ?, NOW(), 'activa')", [session.id, body.id_curso]);
+
+        const existe = await pool.query("SELECT id_usuario, id_curso FROM matriculas WHERE id_usuario = ? AND id_curso = ?", [session.id, body.id_curso]);
+        if(existe == undefined)
+            throw new Error("La matricula asociada a este curso ya existe");
+
+        const cursos = await pool.query("INSERT INTO matriculas (id_usuario, id_curso, fecha_matricula, estado) VALUES (?, ?, NOW(), 'activa')", [session.id, body.id_curso]);
 
         res.status(201).json({
             mensaje: "Matrícula creada correctamente",
@@ -32,5 +32,28 @@ router.post("/", async (req, res) => {
             res.status(500).send("Error creando matriculas");
     }
 })
+
+router.delete("/", async (req, res) =>{
+
+    try{
+        const body = req.body;
+
+        const existe = await pool.query("SELECT id_matricula FROM matriculas WHERE id_matricula = ?", body.id_matricula);
+        if(existe == undefined)
+            throw new Error("Esta matrícula no existe");
+
+        console.log(existe);
+        // ! TODO Baja lógica, esto es por probar
+        await pool.query("DELETE FROM matriculas WHERE id_matricula = ?", body.id_matricula);
+
+        res.status(204).send();
+
+    }catch (error){
+        console.error("Error borrando matricula:", error);
+        res.status(500).send("Error borrando matriculas");
+    }
+
+})
+
 
 module.exports = router;

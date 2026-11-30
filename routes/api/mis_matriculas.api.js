@@ -18,18 +18,18 @@ router.post("/", async (req, res) => {
 
 
         const existe = await pool.query("SELECT id_usuario, id_curso, estado FROM matriculas WHERE id_usuario = ? AND id_curso = ?", [session.id, body.id_curso]);
-
+        let cursos = [];
         if(existe.length != 0 && existe[0].estado == 'activa')
             throw new Error("La matricula asociada a este curso ya existe y está activa");
 
-        if(existe.estado != "activa")
-            console.log("patata");
-
-        const cursos = await pool.query("INSERT INTO matriculas (id_usuario, id_curso, fecha_matricula, estado) VALUES (?, ?, NOW(), 'activa')", [session.id, body.id_curso]);
+        if(existe.estado != "activa"){
+            cursos = await pool.query("UPDATE matriculas SET estado = 'activa' WHERE id_usuario = ? AND id_curso = ?", [session.id, body.id_curso]);
+            console.log("ESTABA INACTIVA");
+        }else
+            cursos = await pool.query("INSERT INTO matriculas (id_usuario, id_curso, fecha_matricula, estado) VALUES (?, ?, NOW(), 'activa')", [session.id, body.id_curso]);
 
         res.status(201).json({
             mensaje: "Matrícula creada correctamente",
-            id_matricula: cursos.insertId.toString()
         });
     } catch (error){
             console.error("Error creando matricula:", error);
@@ -48,7 +48,7 @@ router.delete("/", async (req, res) =>{
 
         console.log(existe);
         
-        await pool.query("UPDATE estado = cancelada FROM matriculas WHERE id_matricula = ?", body.id_matricula);
+        await pool.query("UPDATE matriculas SET estado = 'cancelada' WHERE id_matricula = ?", body.id_matricula);
 
         res.status(204).send();
 

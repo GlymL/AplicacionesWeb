@@ -7,32 +7,24 @@
 
     <main>
         <div class="info">
-            <img src="/img/default.webp" alt="Imagen super mega guay vende la moto">
-            <h1>Centro Formación</h1>
-            <h2>Formate en HTML</h2>
-
-            <p>Beneficios</p>
-            <ul>
-                <li>
-                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
-                </li>
-                <li>
-                    <p>Lorem ipsum adipisicing elit.</p>
-                </li>
-                <li>
-                    <p>Lorem ipsum dolor adipisicing elit.</p>
-                </li>
-            </ul>
+            <h1>¡Bienvenido de vuelta!</h1>
+            <h3>Inicia sesión para poder formarte y empezar a contruir tu fururo.</h3>
+            <a class="back" href="/">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                    <path d="M73.4 297.4C60.9 309.9 60.9 330.2 73.4 342.7L233.4 502.7C245.9 515.2 266.2 515.2 278.7 502.7C291.2 490.2 291.2 469.9 278.7 457.4L173.3 352L544 352C561.7 352 576 337.7 576 320C576 302.3 561.7 288 544 288L173.3 288L278.7 182.6C291.2 170.1 291.2 149.8 278.7 137.3C266.2 124.8 245.9 124.8 233.4 137.3L73.4 297.3z"/>
+                </svg>
+                Página principal
+            </a>
         </div>
 
         <div class="log">
-            <a style="display: block; margin:auto; width: 60%;" href=".//">Back</a>
+            
             <form action="/login" method="post" id="login">
                 <h2 class="fs-1 fw-bold">Iniciar Sesión</h2>
-                <p class="fs-5">Encuentra los mejores cursos y disfruta de una experiencia de aprendizaje sin igual</p>
+                <p class="fs-5">¿Eres nuevo por aquí? <a href="/signup">Hazte una cuenta</a></p>
                 
                 <label class="fs-4" for="email">Email</label>
-                <input type="email" name="email" id="email" class="form-control" required>
+                <input type="email" name="email" id="email" class="form-control" placeholder="@gmail.com" required>
 
                 <label  class="fs-4"for="password">Contraseña</label>
                 <input type="password" name="password" id="password" class="form-control" required>

@@ -2,13 +2,12 @@
   :root {
     --text: hsl(0, 0%, 0%);
     --background: hsl(0, 0%, 100%);
-    --primary: hsl(233, 43%, 50%);
-    --secondary: hsl(271, 77%, 71%);
-    --accent: hsl(283, 70%, 63%);
+    --primary: hsl(359, 73%, 52%);
+    --secondary: hsl(131, 55%, 71%);
+    --accent: hsl(173, 56%, 62%);
 
-    --primary-light:  hsl(233, 43%, 70%);
-    --secondary-light: hsl(271, 77%, 91%);
-    --accent-light: hsl(283, 70%, 83%);
+    --primary-light:  hsl(359, 73%, 65%);
+    --secondary-light: hsl(131, 55%, 80%);
 
     --border-light: #ffffff;
     --border-dark: #000;
@@ -18,13 +17,12 @@
   :root {
     --text: hsl(0, 0%, 100%);
     --background: hsl(0, 0%, 0%);
-    --primary: hsl(233, 43%, 50%);
-    --secondary: hsl(271, 77%, 29%);
-    --accent: hsl(283, 70%, 37%);
+    --primary: hsl(359, 73%, 48%);
+    --secondary: hsl(131, 55%, 29%);
+    --accent: hsl(173, 56%, 38%);
 
-    --primary-light:  hsl(233, 43%, 30%);
-    --secondary-light: hsl(271, 77%, 71%);
-    --accent-light: hsl(283, 70%, 63%);
+    --primary-light:  hsl(359, 73%, 30%);
+    --secondary-light: hsl(131, 55%, 20%);
     
     --border-light: #000000;
     --border-dark: #ffffff;

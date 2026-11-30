@@ -25,5 +25,7 @@
             <% } %>
         </ul>
     </nav>
-    <a href="/logout" class="btn btn-danger fw-bold">Cerrar Sesión</a>
+    <% if (user) {%>
+        <a href="/logout" class="btn btn-danger fw-bold">Cerrar Sesión</a>
+    <% } %>
 </header>

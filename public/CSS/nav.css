@@ -36,7 +36,7 @@ header a:hover{
 
 /* ------ LOGO ----- */
 .logo img{
-    height: var(--nav-height);
+    height: calc(var(--nav-height) - 1px);
 }
 
 /* ------ NAV ------ */
@@ -75,6 +75,11 @@ nav a{
     border-bottom: 1px solid var(--border-dark);
 
     position: relative;
+}
+
+nav a:hover {
+    color: white;
+    transition: color .2s .2s ease-in-out;
 }
 
 nav a::after {

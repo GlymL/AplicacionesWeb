@@ -17,6 +17,10 @@ router.post("/", async (req, res) => {
     const body = req.body;
     console.log(session);
     console.log(body.id_curso);
+    const existe = await pool.query("SELECT id_usuario, id_curso FROM matriculas WHERE id_usuario = ? AND id_curso = ?", [session.id, body.id_curso]);
+    if(existe != undefined)
+        throw new Error("La matricula asociada a este curso ya existe");
+
     const cursos = await pool.query("INSERT INTO matriculas (id_usuario, id_curso, fecha_matricula, estado) VALUES (?, ?, NOW(), 'activa')", [session.id, body.id_curso]);
 
         res.status(201).json({
@@ -24,8 +28,8 @@ router.post("/", async (req, res) => {
             id_matricula: cursos.insertId.toString()
         });
     } catch (error){
-            console.error("Error fetching docentes:", error);
-            res.status(500).send("Error loading docentes");
+            console.error("Error creando matricula:", error);
+            res.status(500).send("Error creando matriculas");
     }
 })
 

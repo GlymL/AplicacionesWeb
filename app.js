@@ -1,6 +1,7 @@
 // Paquetes que usamos
 const express = require('express');
 const morgan = require("morgan");
+const helmet = require("helmet");
 const ejs = require("ejs");
 const path = require("path");
 const session = require("express-session");
@@ -24,6 +25,9 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
+
+// Middleware de Helmet
+app.use(helmet());
 
 // Funciones de auth 
 function userToView(req, res, next) {
@@ -98,16 +102,16 @@ app.use("/", authRoutes);
 // app.use("/cursos", isAuthenticated, cursosRoutes);
 // app.use("/cursos", isAuthenticated, isAdmin, cursosRoutes); para admin
 app.use("/cursos", isAuthenticated, cursosRoutes);
-app.use("/api/cursos", cursosAPI);
+app.use("/api/cursos", isAuthenticated, cursosAPI);
 
 app.use("/docentes", isAuthenticated, docentesRoutes);
 app.use("/api/docentes", docentesAPI);
 
 app.use("/aulas", isAuthenticated, aulasRoutes);
-app.use("/api/aulas", aulasAPI);
+app.use("/api/aulas", isAuthenticated, aulasAPI);
 
 app.use("/matriculas", isAuthenticated, mis_matriculasRoutes);
-app.use("/api/matriculas", mis_matriculasAPI);
+app.use("/api/matriculas", isAuthenticated, mis_matriculasAPI);
 
 app.use("/administracion", isAuthenticated, isAdmin, administracionRoutes);
 

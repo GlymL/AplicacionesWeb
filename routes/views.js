@@ -6,7 +6,9 @@ const router = express.Router();
 */
 
 router.get("/", async (req, res) => {
-    res.status(200).render("index");
+    res.status(200).render("index", {
+        css: "index.css"
+    });
 });
 
 module.exports = router;

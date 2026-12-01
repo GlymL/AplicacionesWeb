@@ -1,4 +1,5 @@
 const form = document.querySelector("#signup");
+const target_message = document.querySelector("#message");
 
 form.onsubmit = async e => {
     e.preventDefault();
@@ -10,6 +11,11 @@ form.onsubmit = async e => {
 
     if(nombre.trim() == "" || email.trim() == "" || pass.trim() == "" || rep.trim() == ""){
         console.log("Poner mensaje de rellenar todos los campos!");
+        return;
+    }
+
+    if(pass != rep){
+        target_message.innerHTML = message("Las contraseñas no son iguales", "warning");
         return;
     }
 
@@ -28,8 +34,8 @@ form.onsubmit = async e => {
             return;
         }
 
-        console.error("Error:", json.error);
+        target_message.innerHTML = message(json.error, "warning");
     }catch (error) {
-        console.error(error.message);
+        target_message.innerHTML = message(error.message, "danger");
     }
 };

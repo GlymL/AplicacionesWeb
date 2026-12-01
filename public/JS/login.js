@@ -1,4 +1,7 @@
 const form = document.querySelector("#login");
+const target_message = document.querySelector("#message");
+
+
 
 form.onsubmit = async e => {
     e.preventDefault();
@@ -26,10 +29,9 @@ form.onsubmit = async e => {
             return;
         }
 
-        console.error("Error:", json.error);
+        target_message.innerHTML = message(json.error, "warning");
     }catch (error){
-        console.error(error.message);
+        target_message.innerHTML = message(error.message, "danger");
     }
     
-
 }

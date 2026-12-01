@@ -16,8 +16,22 @@ router.post("/signup", async (req, res) => {
     try{
         const { nombre, email, password, repeat } = req.body;
         
-        // TODO
-        console.log(nombre, email, password, repeat);
+        if (nombre.trim() == "" || email.trim() == "" || password.trim() == "" || repeat.trim() == ""){
+            return res.status(400).json({ ok: false, error: "Porfavor rellena todos los campos"})
+        }
+
+        // Comprobar que no existe el email en la Base de datos
+        const users = pool.query("SELECT id_usuario, email FROM usuarios WHERE email = ? ", [email]);
+        if(users.length > 0){
+            return res.status(400).json({ ok: false, error: "El email ya tiene una cuenta"});
+        }
+
+        if(password != repeat){
+            return res.status(400).json({ ok: false, error: "Las contraseñas no son iguales"});
+        }
+        // Puede ponerse la encriptacioin aqui para la contraseña se hara con un hash o algo de ese estilo
+
+        pool.query("INSERT INTO usuarios (nombre, email, password) VALUES (?,?,?)", [nombre, email, password]);
 
         return res.status(200).json({ ok: true, redirect: "/login" });
     } catch (error) {
@@ -40,7 +54,11 @@ router.post("/login", async (req, res) => {
     try{
         const { email, password } = req.body;
 
-        const rows = await pool.query("SELECT * FROM usuarios WHERE email = ?", [email]);
+        if (email.trim() == "" || password.trim() == ""){
+            return res.status(400).json({ ok: false, error: "Porfavor rellena todos los campos"})
+        }
+
+        const rows = await pool.query("SELECT id_usuario, nombre, email, password, rol, activo FROM usuarios WHERE email = ?", [email]);
 
         if (rows.length != 1) {
             return res.status(401).json({ 
@@ -50,7 +68,7 @@ router.post("/login", async (req, res) => {
         }
 
         const user = rows[0];
-
+        console.log(user);
         if(user.password !== password){
             return res.status(401).json({ 
                 ok: false, 

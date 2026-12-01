@@ -1,23 +1,34 @@
-printCursos(cursos);
+let search = document.querySelector("#search");
+let timeoutId;
 
-
-let form = document.querySelector("#buscar");
-
-form.onsubmit = async e => {
+search.addEventListener( "keyup" , async (e) => {
     e.preventDefault();
 
-    const name = document.querySelector("#name").value;
-
+    clearTimeout(timeoutId);
     
-    const response = await fetch("/api/cursos?id=" + name, {
-        method: 'GET',
-        headers: { 'Content-Type': 'application/json' },
-    });
+    timeoutId = setTimeout(async () => {
+        if(search.value.length >= 2){
+            try {
+                const response = await fetch("/api/cursos?search=" + search.value, {
+                    method: "GET",
+                    headers: { "Content-type": "application/json" }
+                });
 
-    const data = await response.json();
+                const json = await response.json();
+                console.log(json);
 
-    printCursos(data["cursos"]);
-}
+                if(response.ok) {
+                    printCursos(json.cursos);
+                }
+
+                console.log(json.error);
+            }catch (error) {
+                console.log(error.message);
+            }
+        }
+    }, 400);
+    
+});
 
 function crearGUICurso(curso){
 

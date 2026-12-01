@@ -5,31 +5,40 @@
 <body>
     <%- include('./partials/nav') %>
 
-    <div class="miga">
-        <a href="/">Inicio</a>
-        <p>></p>
-        <a href="/cursos">Cursos</a>
-    </div>
-
     <main class="main-cursos">
         <h1>Cursos</h1>
         
-        <div class="listaCursos"></div>
+        <div class="listaCursos">
+            <% if(cursos) {
+                cursos.forEach(curso => { %>
+                <div class="card" data-id="<%= curso.id_curso %>">
+                    <h3><%= curso.nombre %></h3>
+                    <p><%= curso.descripcion %></p>
+                    <p>Horario: <%= curso.horario %></p>
+                    <p>Fecha de inicio: <%= curso.fecha_inicio %></p>
+                    <p>Fecha de fin: <%= curso.fecha_fin %></p>
+                    <p>Plazas: <%= curso.plazas %></p>
+                    <p>En el aula: <%= curso.id_aula %></p>
+                    <p>Estado: <%= curso.estado %></p>
+                    <img src="<%= curso.imagen %>" alt="Curso `+ curso.id_curso %> ">
+                    <button class="btn-curso" data-id="<%= curso.id_curso %>"> Inscribirse al curso</button>
+                </div>
+            <% }); } %>
+        </div>
 
         
         <aside>
             <h3>Panel de gestión</h3>
             <form id="buscar">
                 <div class="input-group">
-                    <label class="input-group-text fw-bold" for="name">Nombre:</label>
-                    <input class="form-control" type="text" name="name" id="name" placeholder="Nombre del curso" required>
+                    <label class="input-group-text fw-bold" for="search">Nombre:</label>
+                    <input class="form-control" type="text" name="search" id="search" placeholder="Nombre del curso" required>
                 </div>
 
                 <input class="btn btn-success fw-bold" type="submit" value="Buscar cursos">
 
             </form>
             
-            <button src="/routes/api/cursos.api.js" method="GET">BOTON</button>
             <div class="buttons">
                 <button class="btn btn-primary fw-bold" id="btn_reiniciar">Reinciar filtro</button>
             </div>
@@ -38,10 +47,6 @@
     
     
     <%- include('./partials/footer') %>
-
-    <script>
-        const cursos = <%- JSON.stringify(cursos) %> ;
-    </script>
 </body>
 
 

@@ -7,9 +7,14 @@ search.addEventListener( "keyup" , async (e) => {
     clearTimeout(timeoutId);
     
     timeoutId = setTimeout(async () => {
+        let url = "/api/cursos";
         if(search.value.length >= 2){
-            try {
-                const response = await fetch("/api/cursos?search=" + search.value, {
+            url += "?search=" + search.value;
+        }else if(search.value.length != 0){
+            return;
+        }
+        try {
+                const response = await fetch(url, {
                     method: "GET",
                     headers: { "Content-type": "application/json" }
                 });
@@ -25,7 +30,6 @@ search.addEventListener( "keyup" , async (e) => {
             }catch (error) {
                 console.log(error.message);
             }
-        }
     }, 400);
     
 });
@@ -56,6 +60,12 @@ function printCursos(cursos){
 
     let target = document.querySelector(".listaCursos");
     target.innerHTML = "";
+
+    if(cursos.length <= 0){
+        target.innerHTML = "<p class='flex-grow-1 text-center'>No hay ningún curso con ese nombre.</p>"
+        return;
+    }
+
 
     cursos.forEach((c) => {
         target.innerHTML += crearGUICurso(c)

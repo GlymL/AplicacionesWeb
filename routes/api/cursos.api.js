@@ -11,8 +11,7 @@ router.get("/", async (req, res) => {
             const search = query['search'];
             
             const cursos = await pool.query("SELECT id_curso, id_docente, id_aula, nombre, descripcion, fecha_inicio, fecha_fin, horario, plazas, imagen, estado FROM cursos WHERE cursos.nombre LIKE '%" + search + "%';");
-            console.log(cursos);
-            return res.status(200).json({
+            console.log(cursos);return res.status(200).json({
                 titulo: "Cursos",
                 cursos: cursos
             });   

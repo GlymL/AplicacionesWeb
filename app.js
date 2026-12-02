@@ -119,7 +119,7 @@ app.use("/accesibilidad", isAuthenticated, accesibilidadRoutes);
 
 // Para paginas que no existe
 app.use((req, res) => {
-  res.status(404).render("404", { url: req.originalUrl });
+  res.status(404).render("404", { css: "404.css" });
 })
 
 app.listen(PORT, () => {

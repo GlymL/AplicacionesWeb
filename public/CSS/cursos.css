@@ -11,7 +11,7 @@ h1 {
     left:0;
     width: 100%;
     border-bottom: 1px solid var(--border-dark);
-    backdrop-filter: blur(1rem);
+    backdrop-filter: blur(.75rem);
     z-index: 1;
 }
 
@@ -37,30 +37,57 @@ h1 {
 }
 
 .card {
-    padding: 1rem;
     width: calc((100%/var(--card-amount)) - var(--spacing));
-    height: 350px;
-    background: var(--primary-light);
+    background: var(--background);
     border: 1px solid var(--border-dark);
 
     overflow: auto;
 }
 
+.card img{
+    height: 250px;
+    object-fit: cover;
+}
+
+.card .interior {
+    padding: 1rem;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.card .interior h3{
+    grid-area: 1 / span 2;
+}
+
+.card .interior .description {
+    grid-area: 3 / span 2;
+}
+
+.card .badge{
+    width: fit-content;
+}
+
+.card .interior .horario{
+    background: var(--secondary);
+}
+
+.card .interior .fechas{
+    background: var(--accent);
+}
+
+.card .interior .info {
+    grid-area: span 2 / 1;
+    margin: auto;
+    margin-left: 1rem;
+    height: fit-content;
+}
+
+.card button {
+    margin: .5rem 0;
+}
+
 .card h3, .card p{
     overflow-wrap: break-word;
     word-break: break-word;
-}
-
-.card p:last-child{
-    margin: 0;
-}
-
-.card::-webkit-scrollbar{
-    background: none;
-    width: 5px;
-}
-
-.card::-webkit-scrollbar-thumb{
-    background-color: hsla(0, 0%, 50%, 0.8);
-    border-radius: 1rem;
 }

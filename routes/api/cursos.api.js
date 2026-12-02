@@ -30,6 +30,6 @@ router.get("/", async (req, res) => {
         res.status(500).send("Error loading cursos");
     }
 
-})
+});
 
 module.exports = router;

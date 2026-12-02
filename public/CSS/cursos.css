@@ -76,11 +76,21 @@ h1 {
     background: var(--accent);
 }
 
-.card .interior .info {
-    grid-area: span 2 / 1;
-    margin: auto;
-    margin-left: 1rem;
-    height: fit-content;
+.card .interior .plazas {
+    grid-area: 4 / 1;
+    display: flex;
+    align-items: center;
+}
+
+.card .interior .aula {
+    padding-right: 3rem;
+    grid-area: 5 / 1;
+    display: flex;
+    align-items: center;
+}
+
+.card .plazas p, .card .aula p{
+    margin: 0 0 0 .5rem;
 }
 
 .card button {

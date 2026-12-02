@@ -55,7 +55,7 @@ function crearGUICurso(curso){
                     </svg>
                     ` + curso.id_aula + `
                 </p>
-                <a class="btn btn-primary fw-bold" href="/cursos/` + curso.id_cruso + `" > Ver detalles </a>
+                <a class="btn btn-primary fw-bold" href="/cursos/` + curso.id_curso + `" > Ver detalles </a>
                 <button class="btn btn-success fw-bold btn-inscribirse" data-id="` + curso.id_curso + `"> Inscribirse al curso</button>
             </div>
         </div>

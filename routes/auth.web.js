@@ -21,7 +21,8 @@ router.post("/signup", async (req, res) => {
         }
 
         // Comprobar que no existe el email en la Base de datos
-        const users = pool.query("SELECT id_usuario, email FROM usuarios WHERE email = ? ", [email]);
+        const users = await pool.query("SELECT id_usuario, email FROM usuarios WHERE email = ? ", [email]);
+        
         if(users.length > 0){
             return res.status(400).json({ ok: false, error: "El email ya tiene una cuenta"});
         }

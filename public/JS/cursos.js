@@ -66,35 +66,10 @@ function printCursos(cursos){
         return;
     }
 
-
     cursos.forEach((c) => {
         target.innerHTML += crearGUICurso(c)
     });
 
-}
-
-const btn_reiniciar = document.querySelector("#btn_reiniciar");
-
-btn_reiniciar.onclick = async e => {
-    e.preventDefault();
-
-    try{
-        const response = await fetch("/api/cursos", {
-            method: 'GET',
-            headers: { 'Content-Type': 'application/json' },
-        });
-
-        const data = await response.json();
-
-        if(response.ok){
-            printCursos(data);
-            return;
-        }
-
-        console.error("Error: ", cursos.error)
-    }catch (error){
-        console.log(error.message);
-    }
 }
 
 document.addEventListener("click", async (event) => {

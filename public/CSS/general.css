@@ -57,6 +57,11 @@ main{
     flex-grow: 2;
 }
 
+svg {
+  transform: translateY(-2px);
+  fill: var(--text);
+}
+
 /* ---------- UTILS ---------- */
 
 .show{

@@ -70,10 +70,12 @@ h1 {
 
 .card .interior .horario{
     background: var(--secondary);
+    color: var(--text);
 }
 
 .card .interior .fechas{
     background: var(--accent);
+    color: var(--text);
 }
 
 .card .interior .plazas {

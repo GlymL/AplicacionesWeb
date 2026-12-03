@@ -9,9 +9,14 @@ h1 {
     padding: .5rem;
     background: var(--primary);
     border-radius: .25rem;
+    color: white;
 }
 
-a {
+main a {
     display: block;
     width: 300px;
+}
+
+main a svg {
+    fill: white;
 }

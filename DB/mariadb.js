@@ -9,7 +9,8 @@ const pool = db.createPool({
     database: process.env.DB_DATABASE,
     metaAsArray: false,
     ssl: false,
-    dateStrings: true
+    dateStrings: true,
+    bigIntAsNumber: true // Anyadido por tener problemas con COUNT que devuelve BigInt, pero no se puede transformar en number
 });
 
 // 2. Tu función solo comprueba la conexión al arrancar

@@ -2,6 +2,7 @@ const express = require("express");
 const { pool } = require("../../DB/mariadb");
 const path = require("path");
 const router = express.Router();
+const fs = require("fs/promises");
 
 const { esFechaValida, subirImagen, guardarImagen } = require("../../Utils/utils");
 
@@ -13,8 +14,9 @@ router.get("/", async (req, res) => {
         if ( query['search'] != undefined ){
             const search = query['search'];
             
-            const cursos = await pool.query("SELECT c.id_curso, c.id_docente, c.id_aula, c.nombre AS curso_nombre, c.descripcion, c.fecha_inicio, c.fecha_fin, c.horario, c.plazas, c.imagen, c.estado, a.nombre AS aula_nombre, a.edificio, a.planta FROM cursos c JOIN aulas a ON c.id_aula = a.id_aula WHERE c.nombre LIKE '%?%'", [search]);
-            console.log(cursos);return res.status(200).json({ ok: true, cursos: cursos });   
+            const cursos = await pool.query("SELECT c.id_curso, c.id_docente, c.id_aula, c.nombre AS curso_nombre, c.descripcion, c.fecha_inicio, c.fecha_fin, c.horario, c.plazas, c.imagen, c.estado, a.nombre AS aula_nombre, a.edificio, a.planta FROM cursos c JOIN aulas a ON c.id_aula = a.id_aula WHERE c.nombre LIKE ?", [`%`+search+`%`]);
+            console.log(cursos);
+            return res.status(200).json({ ok: true, cursos: cursos });   
         } else if ( query['id'] != undefined ){ 
             const id = query['id'];
             
@@ -50,8 +52,8 @@ router.get("/:id", async (req, res) => {
     }
 });
 
-router.post("/", async (req, res) => {
-    const { id_docente, id_aula, nombre, descripcion, fecha_inicio, fecha_fin, horario, plazas, img } = req.body;
+router.post("/", subirImagen("img"), async (req, res) => {
+    const { id_docente, id_aula, nombre, descripcion, fecha_inicio, fecha_fin, horario, plazas } = req.body;
 
     try {
         if(nombre.trim() == "" || descripcion.trim() == "" || horario.trim() == ""){
@@ -61,8 +63,12 @@ router.post("/", async (req, res) => {
         if(!esFechaValida(fecha_inicio) || !esFechaValida(fecha_fin))
             return res.status(400).json({ ok: false, error: `La fecha de inicio o fin no son validas`});
 
+        if (new Date(fecha_fin) < new Date(fecha_inicio))
+            return res.status(400).json({ ok: false, error: "La fecha de fin no puede ser anterior a la fecha de inicio" });
+
+
         const docentes = await pool.query("SELECT id_docente FROM docentes WHERE id_docente = ?", [id_docente]);
-        const aulas = await pool.query("SELECT id_aula FROM aulas WHERE id_aulas = ?", [id_aula]);
+        const aulas = await pool.query("SELECT id_aula FROM aulas WHERE id_aula = ?", [id_aula]);
 
         if(docentes.length <= 0)
             return res.status(400).json({ ok: false, error: `El docente con id ${id_docente} no existe`});
@@ -74,12 +80,36 @@ router.post("/", async (req, res) => {
 
         const resultado = await pool.query(`INSERT INTO cursos (id_docente, id_aula, nombre, descripcion, fecha_inicio, fecha_fin, horario, plazas, imagen, estado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'activo')`, [id_docente, id_aula, nombre.trim(), descripcion.trim(), fecha_inicio, fecha_fin, horario.trim(), plazas, rutaImagen]);
 
-        return res.status(200).json(`Curso creado correctamente con id ${resultado.insertId}`);
+        return res.status(200).json({ ok: true, mensaje: `Curso creado correctamente con id ${resultado.insertId}` });
     } catch (error) {
         console.error("Error fetching cursos:", error);
         res.status(500).json({ ok: false, error: "Error al crear curso" });
     }
 
+});
+
+router.delete("/", async (req, res) => {
+    const { id_curso } = req.body;
+
+    try {
+        const cursos = await pool.query("SELECT id_curso, estado FROM cursos WHERE id_curso = ?", [id_curso]);
+
+        if (cursos.length !== 1) {
+            return res.status(400).json({ ok: false, error: `No existe el curso con id ${id_curso}` });
+        }
+
+        if (cursos[0].estado === "inactivo") {
+            return res.status(400).json({ ok: false, error: "El curso ya está inactivo" });
+        }
+
+        await pool.query("UPDATE cursos SET estado = 'inactivo' WHERE id_curso = ?", [id_curso]);
+
+        return res.status(200).json({ ok: true, mensaje: "Curso desactivado correctamente" });
+
+    } catch (error) {
+        console.error("Error al desactivar curso:", error);
+        return res.status(500).json({ ok: false, error: "Error al eliminar curso" });
+    }
 });
 
 module.exports = router;

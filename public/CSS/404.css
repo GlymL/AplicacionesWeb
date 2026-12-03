@@ -1,0 +1,22 @@
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+h1 {
+    padding: .5rem;
+    background: var(--primary);
+    border-radius: .25rem;
+    color: white;
+}
+
+main a {
+    display: block;
+    width: 300px;
+}
+
+main a svg {
+    fill: white;
+}

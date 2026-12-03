@@ -1,10 +1,18 @@
 const form = document.querySelector("#login");
+const target_message = document.querySelector("#message");
+
+
 
 form.onsubmit = async e => {
     e.preventDefault();
 
     const email = document.querySelector("#email").value;
     const pass = document.querySelector("#password").value;
+
+    if(email.trim() == "" || pass.trim() == "") {
+        console.log("Poner mensaje de rellenar todos los campos!");
+        return;
+    }
 
     try {
         const response = await fetch("/login", {
@@ -21,10 +29,9 @@ form.onsubmit = async e => {
             return;
         }
 
-        console.error("Error:", json.error);
+        target_message.innerHTML = message(json.error, "warning");
     }catch (error){
-        console.error(error.message);
+        target_message.innerHTML = message(error.message, "danger");
     }
     
-
 }

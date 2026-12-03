@@ -17,15 +17,18 @@
     <% } %>
 
     <!-- Partials -->
-    <link rel="stylesheet" href="/css/footer.css">
-    <link rel="stylesheet" href="/css/nav.css">
+    <% if(typeof titulo === 'undefined' || (titulo != "Login" && titulo != "Signup")) { %>
+        <link rel="stylesheet" href="/css/footer.css">
+        <link rel="stylesheet" href="/css/nav.css">
+        <script src="/js/menu.js" defer></script>
+    <% } %>
 
     <!-- Otros -->
     <link rel="stylesheet" href="/css/general.css">
     
     <!-- Scripts -->
     <script src="/js/utils.js" defer></script>
-    <script src="/js/menu.js" defer></script>
+
     <% if( typeof js !== 'undefined' && js != null ) {%>
         <script src="/js/<%= js %>" defer></script>
     <% } %>

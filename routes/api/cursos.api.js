@@ -1,10 +1,9 @@
 const express = require("express");
 const { pool } = require("../../DB/mariadb");
-const multer = require("multer");
 const path = require("path");
 const router = express.Router();
 
-const { esFechaValida, crearUpload } = require("../../Utils/utils");
+const { esFechaValida, subirImagen, guardarImagen } = require("../../Utils/utils");
 
 router.get("/", async (req, res) => {
     
@@ -51,10 +50,17 @@ router.get("/:id", async (req, res) => {
     }
 });
 
-router.put("/", async (req, res) => {
+router.post("/", async (req, res) => {
     const { id_docente, id_aula, nombre, descripcion, fecha_inicio, fecha_fin, horario, plazas, img } = req.body;
 
     try {
+        if(nombre.trim() == "" || descripcion.trim() == "" || horario.trim() == ""){
+            return res.status(400).json({ ok: false, error: `Porfavor rellena todos los campos para crear el curso`});
+        }
+
+        if(!esFechaValida(fecha_inicio) || !esFechaValida(fecha_fin))
+            return res.status(400).json({ ok: false, error: `La fecha de inicio o fin no son validas`});
+
         const docentes = await pool.query("SELECT id_docente FROM docentes WHERE id_docente = ?", [id_docente]);
         const aulas = await pool.query("SELECT id_aula FROM aulas WHERE id_aulas = ?", [id_aula]);
 
@@ -63,14 +69,12 @@ router.put("/", async (req, res) => {
         if(aulas.length <= 0)
             return res.status(400).json({ ok: false, error: `El aula con id ${id_aula} no existe` });
 
-        if(nombre.trim() == "" || descripcion.trim() == "" || horario.trim() == ""){
-            return res.status(400).json({ ok: false, error: `Porfavor rellena todos los campos para crear el curso`});
-        }
+        // Guardamos imagen
+        const rutaImagen = guardarImagen(req.file, "cursos", "curso");
 
-        if(!esFechaValida(fecha_inicio) || !esFechaValida(fecha_fin))
-            return res.status(400).json({ ok: false, error: `La fecha de inicio o fin no son validas`});
+        const resultado = await pool.query(`INSERT INTO cursos (id_docente, id_aula, nombre, descripcion, fecha_inicio, fecha_fin, horario, plazas, imagen, estado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'activo')`, [id_docente, id_aula, nombre.trim(), descripcion.trim(), fecha_inicio, fecha_fin, horario.trim(), plazas, rutaImagen]);
 
-        
+        return res.status(200).json(`Curso creado correctamente con id ${resultado.insertId}`);
     } catch (error) {
         console.error("Error fetching cursos:", error);
         res.status(500).json({ ok: false, error: "Error al crear curso" });

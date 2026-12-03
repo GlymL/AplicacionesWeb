@@ -1,10 +1,8 @@
 const express = require("express");
 const { pool } = require("../../DB/mariadb");
-const path = require("path");
 const router = express.Router();
-const fs = require("fs/promises");
 
-const { esFechaValida, subirImagen, guardarImagen } = require("../../Utils/utils");
+const { esFechaValida, subirImagen, guardarImagen, borrarImagen } = require("../../Utils/utils");
 
 router.get("/", async (req, res) => {
     
@@ -56,7 +54,7 @@ router.post("/", subirImagen("img"), async (req, res) => {
     const { id_docente, id_aula, nombre, descripcion, fecha_inicio, fecha_fin, horario, plazas } = req.body;
 
     try {
-        if(nombre.trim() == "" || descripcion.trim() == "" || horario.trim() == ""){
+        if(!nombre?.trim() || !descripcion?.trim() || !horario?.trim()){
             return res.status(400).json({ ok: false, error: `Porfavor rellena todos los campos para crear el curso`});
         }
 
@@ -109,6 +107,70 @@ router.delete("/", async (req, res) => {
     } catch (error) {
         console.error("Error al desactivar curso:", error);
         return res.status(500).json({ ok: false, error: "Error al eliminar curso" });
+    }
+});
+
+router.put("/:id", subirImagen("img"), async (req, res) => {
+    const id_curso = req.params.id;
+    const { id_docente, id_aula, nombre, descripcion, fecha_inicio, fecha_fin, horario, plazas, estado } = req.body;
+
+    try {
+        const cursos = await pool.query("SELECT id_curso, imagen, estado FROM cursos WHERE id_curso = ?", [id_curso]);
+        if (cursos.length !== 1) {
+            return res.status(404).json({ ok: false, error: `No existe el curso con id ${id_curso}` });
+        }
+
+        const curso = cursos[0];
+
+        if (!nombre?.trim() || !descripcion?.trim() || !horario?.trim() || !plazas) {
+            return res.status(400).json({ ok: false, error: "Por favor rellena todos los campos obligatorios" });
+        }
+
+        if (!esFechaValida(fecha_inicio) || !esFechaValida(fecha_fin)) {
+            return res.status(400).json({ ok: false, error: "La fecha de inicio o fin no son válidas" });
+        }
+
+        if (new Date(fecha_fin) < new Date(fecha_inicio)) {
+            return res.status(400).json({ ok: false, error: "La fecha de fin no puede ser anterior a la de inicio" });
+        }
+
+        const docentes = await pool.query("SELECT id_docente FROM docentes WHERE id_docente = ?", [id_docente]);
+        const aulas = await pool.query("SELECT id_aula FROM aulas WHERE id_aula = ?", [id_aula]);
+
+        if (docentes.length <= 0) {
+            return res.status(400).json({ ok: false, error: `El docente con id ${id_docente} no existe` });
+        }
+        if (aulas.length <= 0) {
+            return res.status(400).json({ ok: false, error: `El aula con id ${id_aula} no existe` });
+        }
+
+        // En caso de no recibir imagen ponemos la anterior
+        let rutaImagenFinal = curso.imagen;
+
+        if (req.file)
+            rutaImagenFinal = guardarImagen(req.file, "cursos", "curso");
+
+        // Si se cambia el estado se actualiza
+        const estadoFinal = estado || curso.estado;
+
+        await pool.query(
+            `UPDATE cursos 
+             SET id_docente = ?, id_aula = ?, nombre = ?, descripcion = ?, 
+                 fecha_inicio = ?, fecha_fin = ?, horario = ?, plazas = ?, imagen = ?, estado = ?
+             WHERE id_curso = ?`,
+            [id_docente, id_aula, nombre.trim(), descripcion.trim(), fecha_inicio, fecha_fin, horario.trim(), plazas, rutaImagenFinal, estadoFinal, id_curso]
+        );
+
+        // Borramos solo al final la imagen para evitar que si falla la modificación se borre la antigua
+        if (req.file && curso.imagen) {
+            await borrarImagen(curso.imagen);
+        }
+
+        return res.status(200).json({ ok: true, mensaje: `Curso actualizado correctamente con id ${id_curso}` });
+
+    } catch (error) {
+        console.error("Error al actualizar curso:", error);
+        return res.status(500).json({ ok: false, error: "Error interno al actualizar el curso" });
     }
 });
 

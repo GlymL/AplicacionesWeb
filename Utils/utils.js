@@ -63,8 +63,15 @@ function guardarImagen(file, subcarpeta, prefijo,) {
     return `/IMG/${subcarpeta}/${nombreArchivo}`;
 }
 
+async function borrarImagen(rutaRelativa) {
+    if (!rutaRelativa) return;
+    const rutaFisica = path.join(path.resolve("public"), rutaRelativa);
+    await fs.promises.unlink(rutaFisica).catch(() => {}); // Ignora el error si el archivo ya no existe
+}
+
 module.exports = {
     esFechaValida,
     subirImagen,
-    guardarImagen
+    guardarImagen,
+    borrarImagen
 };

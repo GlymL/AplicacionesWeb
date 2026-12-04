@@ -59,6 +59,7 @@ table tbody tr:last-child td {
 
 table tbody .estado {
     text-transform: capitalize;
+    min-width: 150px;
 }
 
 table tbody .estado svg.danger{

@@ -89,6 +89,7 @@ const mis_matriculasRoutes = require("./routes/mis_matriculas.web");
 const mis_matriculasAPI = require("./routes/api/mis_matriculas.api");
 
 const administracionRoutes = require("./routes/administracion.web");
+const administracionAPI = require("./routes/api/administracion.api");
 
 const accesibilidadRoutes = require("./routes/accesibilidad.web");
 
@@ -112,6 +113,7 @@ app.use("/matriculas", isAuthenticated, mis_matriculasRoutes);
 app.use("/api/matriculas", isAuthenticated, mis_matriculasAPI);
 
 app.use("/administracion", isAuthenticated, isAdmin, administracionRoutes);
+app.use("/api/administracion", isAuthenticated, isAdmin, administracionAPI);
 
 app.use("/accesibilidad", isAuthenticated, accesibilidadRoutes);
 

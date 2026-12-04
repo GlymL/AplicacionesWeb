@@ -1,0 +1,46 @@
+h1 {
+    margin: 1rem 0 2rem 0;
+    text-align: center;
+    color: var(--text);
+}
+
+/* Grid dinámico: 3 columnas en escritorio, 1 en móvil automáticamente */
+.container {
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+/* Estilo de cada tarjeta de sección */
+.container > div {
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem;
+    background: linear-gradient(45deg, var(--secondary-light), var(--accent));
+    border: 1px solid var(--border-dark);
+    border-radius: 0.75rem;
+}
+
+.container h3 {
+    text-align: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--border-light);
+}
+
+.container p {
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+.container a {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    border-radius: 0.5rem;
+}
+
+.container a + a {
+    margin-top: 0.65rem;
+}

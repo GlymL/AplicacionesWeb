@@ -75,3 +75,17 @@ svg {
 .none {
     display: none;
 }
+
+/* ---------- Responsive ---------- */
+
+@media  (width < 1550px) {
+    :root{
+        --card-amount: 2;
+    }
+}
+
+@media  (width < 700px) {
+    :root{
+        --card-amount: 1;
+    }
+}

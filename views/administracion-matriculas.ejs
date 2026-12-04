@@ -8,8 +8,8 @@
     <main>
         <h1>Administración Matriculas</h1>
         
-        <div class="matriculas">
-            <table class="">
+        <div class="table-wrapper">
+            <table>
                 <thead>
                     <tr>
                         <th>ID matrícula</th>
@@ -21,7 +21,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <% if(matriculas) { 
+                    <% if(matriculas && matriculas.length > 0) { 
                         matriculas.forEach(matricula => {
                     %>
                     <tr>
@@ -46,7 +46,9 @@
                     </tr>
                     <% }); } else { %>
                     <tr>
-                        <p>No hay ninguna matricula</p>
+                        <td colspan="6">
+                            <p class="text-center">No hay ninguna matricula</p>
+                        </td>
                     </tr>
                     <% } %>
                 </tbody>

@@ -87,7 +87,7 @@ router.post("/login", async (req, res) => {
             return res.status(401).json({ 
                 ok: false, 
                 error: "El usuario esta inactivo"
-             });;
+             });
         }
         
         // Guardamos en la sesion

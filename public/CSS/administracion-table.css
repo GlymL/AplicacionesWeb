@@ -9,7 +9,7 @@ h1 {
     text-align: center;
 }
 
-.matriculas {
+.table-wrapper {
     margin: 2rem auto;
     background-color: var(--background);
     border-radius: .25rem;

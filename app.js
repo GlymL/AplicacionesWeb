@@ -74,7 +74,6 @@ app.use(userToView); // la variable user disponible en los ejs
 mariadbConnect(); // Conectamos a la base de datos
 
 // Importamos las rutas
-const viewRoutes = require("./routes/views");
 const authRoutes = require("./routes/auth.web");
 
 const cursosRoutes = require("./routes/cursos.web");
@@ -96,7 +95,6 @@ const accesibilidadRoutes = require("./routes/accesibilidad.web");
 
 // usamos las rutas de / para las vistas y las /api para las de API REST
 //app.use("/", authRoutes) -> para el login
-app.use("/", viewRoutes);
 app.use("/", authRoutes);
 
 // app.use("/cursos", isAuthenticated, cursosRoutes);

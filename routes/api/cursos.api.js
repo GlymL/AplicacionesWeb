@@ -12,7 +12,7 @@ router.get("/", async (req, res) => {
         if ( query['search'] != undefined ){
             const search = query['search'];
             
-            const cursos = await pool.query("SELECT c.id_curso, c.id_docente, c.id_aula, c.nombre AS curso_nombre, c.descripcion, c.fecha_inicio, c.fecha_fin, c.horario, c.plazas, c.imagen, c.estado, a.nombre AS aula_nombre, a.edificio, a.planta FROM cursos c JOIN aulas a ON c.id_aula = a.id_aula WHERE c.nombre LIKE '%" + search + "%';");
+            const cursos = await pool.query("SELECT c.id_curso, c.id_docente, c.id_aula, c.nombre AS curso_nombre, c.descripcion, c.fecha_inicio, c.fecha_fin, c.horario, c.plazas, COUNT(m.id_matricula) AS num_matriculas, c.imagen, c.estado, a.nombre AS aula_nombre, a.edificio, a.planta FROM cursos c JOIN aulas a ON c.id_aula = a.id_aula LEFT JOIN matriculas m ON c.id_curso = m.id_curso  WHERE c.estado = 'activo' AND c.nombre LIKE ? GROUP BY m.id_curso;", [`%`+search+`%`]);
             return res.status(200).json({
                 titulo: "Cursos",
                 cursos: cursos

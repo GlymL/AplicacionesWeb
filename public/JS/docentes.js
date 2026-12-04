@@ -1,34 +1,53 @@
-printdocentes(docentes);
-
+let search = document.querySelector("#search");
+let timeoutId;
 
 let form = document.querySelector("#buscar");
 
-form.onsubmit = async e => {
+search.addEventListener( "keyup" , async (e) => {
     e.preventDefault();
 
-    const name = document.querySelector("#name").value;
-
+    clearTimeout(timeoutId);
     
-    const response = await fetch("/api/docentes?name=" + name, {
-        method: 'GET',
-        headers: { 'Content-Type': 'application/json' },
-    });
+    timeoutId = setTimeout(async () => {
+        let url = "/api/docentes";
+        if(search.value.length >= 2){
+            url += "?search=" + search.value;
+        }else if(search.value.length != 0){
+            return;
+        }
+        try {
+                const response = await fetch(url, {
+                    method: "GET",
+                    headers: { "Content-type": "application/json" }
+                });
 
-    const data = await response.json();
+                const json = await response.json();
+                console.log(json);
 
-    printdocentes(data["docentes"]);
-}
+                console.log(json.docentes);
+                if(response.ok) {
+                    printDocentes(json.docentes);
+                }
+
+                console.log(json.error);
+            }catch (error) {
+                console.log(error.message);
+            }
+    }, 400);
+    
+});
+
 
 function crearGUIdocente(docente){
 
     let html = `
-        <div class="card" data-id="` + docente.id + `">
-            <h3>` + docente.nombre + `</h3>
-            <p>` + docente.email + `</p>
-            <p>Especialidad: ` + docente.especialidad + `</p>
-            <p>Telefono: ` + docente.telefono + `</p>
-            <p>Estado: ` + docente.activo + `</p>
-            <img src="` + docente.foto + `" alt="Docente `+ docente.id + ` ">
+        <div class="card" data-id="` + docente.id_docente + `">
+                <img src="` + docente.foto + `" alt="Docente `+ docente.id_docente + ` ">
+                <div class="interior">
+                    <h3>` + docente.nombre + `</h3>
+                    <p>Especialidad: ` + docente.especialidad + `</p>
+                    <p>Email: ` + docente.email + `</p>
+                    <p>Telefono: ` + docente.telefono + `</p>
         </div>
     `;
 
@@ -37,37 +56,13 @@ function crearGUIdocente(docente){
 }
 
 
-function printdocentes(docentes){
+function printDocentes(docentes){
 
-    let target = document.querySelector(".listadocentes");
+    let target = document.querySelector(".listaDocentes");
     target.innerHTML = "";
 
     docentes.forEach((c) => {
         target.innerHTML += crearGUIdocente(c)
     });
 
-}
-
-const btn_reiniciar = document.querySelector("#btn_reiniciar");
-
-btn_reiniciar.onclick = async e => {
-    e.preventDefault();
-
-    try{
-        const response = await fetch("/api/docentes", {
-            method: 'GET',
-            headers: { 'Content-Type': 'application/json' }
-        });
-
-        const data = await response.json();
-
-        if(response.ok){
-            printdocentes(data);
-            return;
-        }
-
-        console.error("Error: ", docentes.error)
-    }catch (error){
-        console.log(error.message);
-    }
 }

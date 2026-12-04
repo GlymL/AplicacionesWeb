@@ -18,7 +18,7 @@
             <% if(cursos) {
                 cursos.forEach(curso => { %>
                 <div class="card" data-id="<%= curso.id_curso %>">
-                    <img src="<%= curso.imagen %>" alt="Curso `+ curso.id_curso %> ">
+                    <img src="<%= curso.imagen %>" alt="Curso <%= curso.id_curso %> ">
                     <div class="interior">
                         <h3><%= curso.curso_nombre %></h3>
                         <p class="badge horario">Horario: <%= curso.horario %></p>

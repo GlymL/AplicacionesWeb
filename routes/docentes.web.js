@@ -5,7 +5,8 @@ const router = express.Router();
 router.get("/", async (req, res) => {
      try {
 
-        const docentes = await pool.query("SELECT id_docente, nombre, email, especialidad, telefono, foto, activo FROM docentes");
+        const docentes = await pool.query(
+            "SELECT id_docente, nombre, email, especialidad, telefono, foto, activo FROM docentes");
         
         
         res.status(200).render('docentes', {

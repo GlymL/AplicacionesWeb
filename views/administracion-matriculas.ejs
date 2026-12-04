@@ -7,10 +7,51 @@
     
     <main>
         <h1>Administración Matriculas</h1>
-
-
-        <div class="listaMatriculas"></div>
         
+        <div class="matriculas">
+            <table class="">
+                <thead>
+                    <tr>
+                        <th>ID matrícula</th>
+                        <th>Email de usuario</th>
+                        <th>Nombre del Curso</th>
+                        <th>Fecha de matriculación</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if(matriculas) { 
+                        matriculas.forEach(matricula => {
+                    %>
+                    <tr>
+                        <td><%= matricula.id_matricula %></td>
+                        <td><%= matricula.usuario_email %></td>
+                        <td><a href="/cursos/<%= matricula.id_curso %>"><%= matricula.curso_nombre %></a></td>
+                        <td><%= matricula.fecha_matricula %></td>
+                        <td class="estado">
+                            <span class="text-<% if(matricula.estado == "activa") { %>success<% } else { %>danger<% } %> fw-bold">
+                                <svg class="<% if(matricula.estado == "activa") { %>success<% } else { %>danger<% } %>"" width="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                    <path d="M64 320C64 178.6 178.6 64 320 64C461.4 64 576 178.6 576 320C576 461.4 461.4 576 320 576C178.6 576 64 461.4 64 320z"/>
+                                </svg>
+                                <%= matricula.estado %>
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn btn-danger "<% if(matricula.estado == "cancelada") { %> disabled <% } %>>
+                                <svg width="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 -32 448 512">
+                                    <path d="M136.7 5.9L128 32 32 32C14.3 32 0 46.3 0 64S14.3 96 32 96l384 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0-8.7-26.1C306.9-7.2 294.7-16 280.9-16L167.1-16c-13.8 0-26 8.8-30.4 21.9zM416 144L32 144 53.1 467.1C54.7 492.4 75.7 512 101 512L347 512c25.3 0 46.3-19.6 47.9-44.9L416 144z"/></svg>
+                            </button>
+                        </td>
+                    </tr>
+                    <% }); } else { %>
+                    <tr>
+                        <p>No hay ninguna matricula</p>
+                    </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
     </main>
 
     <%- include('./partials/footer') %>

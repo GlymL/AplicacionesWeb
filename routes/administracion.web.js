@@ -16,20 +16,30 @@ router.get("/cursos", async (req, res) => {
     res.status(200).render("administracion-cursos",
         {
             titulo: "Administracion",
-            css: "administracion.css",
+            css: "administracion-cursos.css",
             js: null
         }
     );
 });
 
 router.get("/matriculas", async (req, res) => {
-    res.status(200).render("administracion-matriculas",
+
+    try {
+        const matriculas = await pool.query("SELECT m.id_matricula, m.fecha_matricula, m.estado, u.id_usuario, u.email AS usuario_email, c.id_curso, c.nombre AS curso_nombre FROM matriculas m JOIN usuarios u ON m.id_usuario = u.id_usuario JOIN cursos c ON m.id_curso = c.id_curso;");
+        console.log(matriculas);
+        res.status(200).render("administracion-matriculas",
         {
             titulo: "Administracion",
             css: "administracion-matriculas.css",
-            js: null
+            js: null,
+            matriculas
         }
     );
+    } catch (error) {
+        return res.status(500).json({ ok: false, redirect: "/administracion" });
+    }
+
+    
 });
 
 router.get("/usuarios", async (req, res) => {

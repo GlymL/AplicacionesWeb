@@ -24,6 +24,7 @@ search.addEventListener( "keyup" , async (e) => {
                 const json = await response.json();
                 console.log(json);
 
+                console.log(json.docentes);
                 if(response.ok) {
                     printDocentes(json.docentes);
                 }

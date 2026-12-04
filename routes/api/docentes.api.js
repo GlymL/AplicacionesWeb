@@ -9,18 +9,18 @@ router.get("/", async (req, res) => {
 
         if( query['search'] != undefined ){
             const search = query['search'];
-
-            console.log(search)
             
-            const docentes = await pool.query("SELECT id_docente, nombre, especialidad, telefono, email, foto FROM docentes WHERE nombre LIKE ?", [`%search%`]);
+            const docentes = await pool.query("SELECT id_docente, nombre, especialidad, telefono, email, foto FROM docentes WHERE nombre LIKE ?", [`%${search}%`]);
             return res.status(200).json({
-                titulo: "Docentes",
-                docente: docentes
+                ok: true,
+                docentes: docentes
             });   
 
         } else{
             const docentes = await pool.query("SELECT id_docente, nombre, especialidad, telefono, email, foto FROM docentes")
-            return res.status(200).json({ docentes });
+            return res.status(200).json({ 
+                ok: true,
+                docentes: docentes });
         }
     } catch (error) {
         console.error("Error fetching docentes:", error);

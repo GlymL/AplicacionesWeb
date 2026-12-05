@@ -74,7 +74,7 @@ table .actions {
     align-items: center;
 }
 
-table .actions button + button {
+table .actions * + * {
     margin-left: .5rem;
 }
 

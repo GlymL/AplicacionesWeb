@@ -39,11 +39,10 @@ function isAuthenticated(req, res, next) {
   if (req.session.user) {
     return next();
   }
-  // Si es petición API devuelve 401; si es vista, redirige al login
-  // Veremos si ponemos la API detras del login
-  //if (req.originalUrl.startsWith("/api")) {
-    //return res.status(401).json({ error: "No autenticado" });
-  //}
+  
+  if (req.originalUrl.startsWith("/api")) {
+    return res.status(401).json({ error: "No autenticado" });
+  }
   return res.redirect("/login");
 }
 
@@ -51,10 +50,10 @@ function isAdmin(req, res, next) {
   if (req.session.user && req.session.user.rol === "admin") {
     return next(); // Siguiente middleware
   }
-  // Veremos si ponemos api detras del login
-  //if (req.originalUrl.startsWith("/api")) {
-    //return res.status(403).json({ error: "Acceso denegado: solo administradores" });
-  //}
+
+  if (req.originalUrl.startsWith("/api")) {
+    return res.status(403).json({ error: "Acceso denegado: solo administradores" });
+  }
   return res.status(403).render("index", { ok: true, redirect: "/" });
 }
 
@@ -102,7 +101,7 @@ app.use("/cursos", isAuthenticated, cursosRoutes);
 app.use("/api/cursos", isAuthenticated, cursosAPI);
 
 app.use("/docentes", isAuthenticated, docentesRoutes);
-app.use("/api/docentes", docentesAPI);
+app.use("/api/docentes", isAuthenticated, docentesAPI);
 
 app.use("/aulas", isAuthenticated, aulasRoutes);
 app.use("/api/aulas", isAuthenticated, aulasAPI);

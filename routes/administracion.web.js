@@ -13,13 +13,20 @@ router.get("/", async (req, res) => {
 });
 
 router.get("/cursos", async (req, res) => {
-    res.status(200).render("administracion-cursos",
+    try {
+        const cursos = await pool.query("SELECT c.id_curso, c.nombre AS curso_nombre, d.nombre AS docente_nombre, a.nombre AS aula_nombre, a.edificio, a.planta, c.fecha_inicio, c.fecha_fin, c.horario, c.plazas, COUNT(m.id_matricula) AS num_matriculas, c.estado FROM cursos c JOIN docentes d ON c.id_docente = d.id_docente JOIN aulas a ON c.id_aula = a.id_aula LEFT JOIN matriculas m ON c.id_curso = m.id_curso WHERE m.estado = 'activa' GROUP BY id_curso;");
+        
+        return res.status(200).render("administracion-cursos",
         {
             titulo: "Administracion - Cursos",
             css: "administracion-table.css",
-            js: null
+            js: null,
+            cursos
         }
     );
+    } catch (error) {
+        return res.status(500).json({ ok: false, redirect: "/administracion" });
+    }
 });
 
 router.get("/matriculas", async (req, res) => {

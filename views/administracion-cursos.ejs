@@ -7,6 +7,56 @@
     
     <main>
         <h1>Administración Cursos</h1>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Nombre de curso</th>
+                        <th>Nombre del docente</th>
+                        <th>Aula</th>
+                        <th>Periodo</th>
+                        <th>Horario</th>
+                        <th>Plazas</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if(cursos && cursos.length > 0) { 
+                        cursos.forEach(c => {
+                    %>
+                    <tr>
+                        <td><%= c.id_curso %></td>
+                        <td><a href="/cursos/<%= c.id_curso %>"><%= c.curso_nombre %></a></td>
+                        <td><%= c.docente_nombre %></td>
+                        <td><%= c.aula_nombre + ", " + c.edificio + ", Planta " + c.planta %></td>
+                        <td><%= c.fecha_inicio + " al " + c.fecha_fin %></td>
+                        <td><%= c.horario %></td>
+                        <td><%= c.num_matriculas + "/" + c.plazas %></td>
+                        <td class="estado">
+                            <span class="text-<% if(c.estado == "activo") { %>success<% } else { %>danger<% } %> fw-bold">
+                                <svg class="<% if(c.estado == "activo") { %>success<% } else { %>danger<% } %>"" width="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                    <path d="M64 320C64 178.6 178.6 64 320 64C461.4 64 576 178.6 576 320C576 461.4 461.4 576 320 576C178.6 576 64 461.4 64 320z"/>
+                                </svg>
+                                <%= c.estado %>
+                            </span>
+                        </td>
+                        <td>
+                            
+                        </td>
+                    </tr>
+                    <% }); } else { %>
+                    <tr>
+                        <td colspan="8">
+                            <p class="text-center">No hay ninguna matricula</p>
+                        </td>
+                    </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
         
     </main>
 

@@ -8,8 +8,55 @@
     <main>
         <h1>Mis Matrículas</h1>
 
-
-        <div class="listaMatriculas"></div>
+        <div class="matriculas">
+            <div class="activas">
+                <h2>Matriculas Activas</h2>
+                <% if(matriculas_activas) {
+                    matriculas_activas.forEach(activa => { %>
+                    <div class="card">
+                        <img src="<%= activa.imagen %>" alt="Curso <% activa.id_curso %>">
+                        <div class="curso">
+                            <h3><%= activa.nombre %></h3>
+                            <p class="badge fechas">Duración: <%= activa.fecha_inicio + " al " + activa.fecha_fin %></p>
+                            <p class="badge horario">Horario: <%= activa.horario %></p>
+                            <p><%= activa.descripcion %></p>
+                            <p class="fw-bold">Matriculado: <%= activa.fecha_matricula %></p>
+                        </div>
+                        <div class="btns">
+                            <a href="/cursos/<%= activa.id_curso %>" class="btn btn-primary fw-bold">Ver detalles</a>
+                            <button class="btn btn-danger fw-bold btn-cancelar" data-id_curso="<%= activa.id_curso %>">Cancelar</button>    
+                        </div>
+                    </div>
+                <% }); } else { %>
+                    <div class="card">
+                        <p>No estas matriculado en ningún curso.</p>
+                    </div>
+                <% } %>
+            </div>
+            <div class="canceladas">
+                <h2>Matriculas Canceladas</h2>
+                <% if(matriculas_canceladas) {
+                    matriculas_canceladas.forEach(cancelada => { %>
+                    <div class="card">
+                        <img src="<%= cancelada.imagen %>" alt="Curso <% cancelada.id_curso %>">
+                        <div class="curso">
+                            <h3><%= cancelada.nombre %></h3>
+                            <p class="badge fechas">Duración: <%= cancelada.fecha_inicio + " al " + cancelada.fecha_fin %></p>
+                            <p class="badge horario">Horario: <%= cancelada.horario %></p>
+                            <p><%= cancelada.descripcion %></p>
+                            <p class="fw-bold">Matriculado: <%= cancelada.fecha_matricula %></p>
+                        </div>
+                        <div class="btns">
+                            <a href="/cursos/<%= cancelada.id_curso %>" class="btn btn-primary fw-bold">Ver detalles</a>
+                        </div>
+                    </div>
+                <% }); } else { %>
+                    <div class="card">
+                        <p>No has cancelado ninguna matricula.</p>
+                    </div>
+                <% } %>
+            </div>
+        </div>
         
     </main>
 

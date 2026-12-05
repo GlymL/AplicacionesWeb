@@ -1,5 +1,6 @@
 
 const btn_inscribirse = document.querySelector(".btn-inscribirse")
+const target_message = document.querySelector(".mensaje")
 
 if(btn_inscribirse != null)
     btn_inscribirse.onclick = async (e) => {
@@ -20,7 +21,7 @@ if(btn_inscribirse != null)
                 return;
             }
 
-            console.log(json.error);
+             target_message.innerHTML = message(json.error, "warning");
         } catch (error) {
             console.error("Error:", error.message);
         }
@@ -46,7 +47,7 @@ if(btn_cancelar != null)
                 return;
             }
 
-            console.log(json.error);
+             target_message.innerHTML = message(json.error, "warning");
         } catch (error) {
             console.error("Error:", error.message);
         }
@@ -74,7 +75,7 @@ if(btn_reactivar != null)
                 return;
             }
 
-            console.log(json.error);
+            target_message.innerHTML = message(json.error, "warning");
         } catch (error) {
             console.error("Error:", error.message);
         }

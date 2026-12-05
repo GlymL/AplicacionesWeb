@@ -2,7 +2,7 @@
     <%- include('./partials/head') %>
 
 <body>
-    <%- include('./partials/nav') %>
+    <div%- include('./partials/nav') %>
 
     <main class="detalleCurso">
         <a href="/cursos" class="btn btn-secondary volver">← Volver a cursos</a>
@@ -11,10 +11,9 @@
 
         <div class="contenido">
 
-            <!-- CURSO -->
             <article class="panel curso">
                 <img src="/<%= curso.imagen %>" alt="<%= curso.curso_nombre %>" class="portada">
-
+                
                 <div class="interior">
                     <div class="badges">
                         <span class="badge horario"><%= curso.horario %></span>
@@ -23,7 +22,8 @@
                             <%= new Date(curso.fecha_fin).toLocaleDateString("es-ES") %>
                         </span>
                     </div>
-
+                    
+                    <div class="mensaje"> </div>
                     <p class="description"><%= curso.descripcion %></p>
 
                     <div class="datos">

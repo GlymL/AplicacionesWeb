@@ -72,6 +72,7 @@ CREATE TABLE IF NOT EXISTS cursos (
     plazas           INT UNSIGNED NOT NULL,
     imagen           VARCHAR(255) NULL,
     estado           ENUM('activo', 'inactivo') NOT NULL DEFAULT 'activo',
+    foto              VARCHAR(255) NULL,
     CONSTRAINT pk_cursos PRIMARY KEY (id_curso),
     CONSTRAINT fk_cursos_docentes FOREIGN KEY (id_docente)
         REFERENCES docentes (id_docente)

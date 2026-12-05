@@ -111,3 +111,16 @@ SELECT COUNT(*) AS matriculas FROM matriculas;
 -- El backend deberá verificar plazas, permisos y curso activo antes del UPDATE.
 -- UPDATE matriculas SET estado = 'activa', fecha_matricula = NOW()
 -- WHERE id_matricula = 3 AND estado = 'cancelada';
+
+UPDATE usuarios SET foto = 'img/usuarios/alumno01.png' WHERE id_usuario = 101;
+UPDATE usuarios SET foto = 'img/usuarios/alumno02.png' WHERE id_usuario = 102;
+UPDATE usuarios SET foto = 'img/usuarios/alumno03.png' WHERE id_usuario = 103;
+UPDATE usuarios SET foto = 'img/usuarios/alumno04.png' WHERE id_usuario = 104;
+UPDATE usuarios SET foto = 'img/usuarios/alumno06.png' WHERE id_usuario = 105;
+UPDATE usuarios SET foto = 'img/usuarios/alumno05.png' WHERE id_usuario = 106;
+UPDATE usuarios SET foto = 'img/usuarios/alumno07.png' WHERE id_usuario = 107;
+UPDATE usuarios SET foto = 'img/usuarios/alumno08.png' WHERE id_usuario = 108;
+UPDATE usuarios SET foto = 'img/usuarios/alumno10.png' WHERE id_usuario = 109;
+UPDATE usuarios SET foto = 'img/usuarios/alumno09.png' WHERE id_usuario = 110;
+UPDATE usuarios SET foto = 'img/usuarios/alumno12.png' WHERE id_usuario = 111;
+UPDATE usuarios SET foto = 'img/usuarios/alumno11.png' WHERE id_usuario = 112;

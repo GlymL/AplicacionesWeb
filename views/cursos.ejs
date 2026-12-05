@@ -15,7 +15,7 @@
         </div>
         
         <div class="listaCursos">
-            <% if(cursos) {
+            <% if(cursos && cursos.length > 0) {
                 cursos.forEach(curso => { %>
                 <div class="card" data-id="<%= curso.id_curso %>">
                     <img src="<%= curso.imagen %>" alt="Curso <%= curso.id_curso %> ">
@@ -42,7 +42,9 @@
                         <button class="btn btn-success fw-bold btn-inscribirse" data-id="<%= curso.id_curso %>"> Inscribirse al curso</button>
                     </div>
                 </div>
-            <% }); } %>
+            <% }); } else { %>
+                <p class="text-center flex-grow-1">No hay ningún curso</p>
+            <% } %>
         </div>
 
     </main>

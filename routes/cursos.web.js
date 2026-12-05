@@ -27,7 +27,7 @@ router.get("/:id", async (req, res) => {
     const { id } = req.session?.user;
 
     try {
-        const rows = await pool.query("SELECT c.id_curso, c.id_docente, c.id_aula, c.nombre AS curso_nombre, c.descripcion, c.fecha_inicio, c.fecha_fin, c.horario, c.plazas, c.imagen, c.estado, a.nombre AS aula_nombre, a.edificio, a.planta, d.nombre, d.email, d.telefono, d.especialidad, d.foto FROM cursos c JOIN aulas a ON c.id_aula = a.id_aula JOIN docentes d ON c.id_docente = d.id_docente WHERE c.id_curso = ?", [id_curso]);
+        const rows = await pool.query("SELECT c.id_curso, c.id_docente, c.id_aula, c.nombre AS curso_nombre, c.fecha_inicio, c.fecha_fin, c.horario, c.imagen, c.estado, WHERE c.id_curso = ?", [id_curso]);
 
         const matricula = await pool.query("SELECT id_usuario, id_curso, estado FROM matriculas WHERE id_usuario = ? AND id_curso = ?", [id, id_curso]);
 

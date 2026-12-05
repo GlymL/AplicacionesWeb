@@ -1,4 +1,3 @@
-printMatriculas(matriculas);
 
 function crearGUIMatricula(matricula){
 
@@ -27,28 +26,60 @@ function printMatriculas(matriculas){
 
 }
 
-document.addEventListener("click", async (event) => {
 
-    if (event.target.classList.contains("btn-matricula")) {
+const btns_incribirse = document.querySelectorAll(".btn-cancelar");
 
-        const id = event.target.dataset.id;
-            try {
-                const response = await fetch(`/api/matriculas`, {
-                    method: 'DELETE',
-                    headers: { 'Content-Type': 'application/json' },
-                    body:JSON.stringify({
-                        id_matricula: id,
-                    })
-                });
-                if (!response.ok) {
-                    throw new Error(`Error ${response.status}`);
-                }
-                console.log("Recargado!");
-                window.location.reload();
+btns_incribirse.forEach( (btn_cancelar) => {
+    btn_cancelar.onclick = async (e) => {
+        const id = e.target.dataset.id_curso;
+        try {
+            const response = await fetch(`/api/matriculas`, {
+                method: 'PUT',
+                credentials: "include",
+                headers: { 'Content-Type': 'application/json' },
+                body:JSON.stringify({ id_curso: id })
+            });
 
-            } catch (error) {
-                console.error("Error:", error);
+            const json = await response.json();
+
+            if(response.ok){
+                console.log(json.mensaje);
+                location.reload();
+                return;
             }
-        }
 
-});
+            console.log(json.error);
+        } catch (error) {
+            console.error("Error:", error.message);
+        }
+    }
+} )
+
+const btns_reactivar = document.querySelectorAll(".btn-reactivar");
+
+btns_reactivar.forEach( (btn_reactivar) => {
+    btn_reactivar.onclick = async (e) => {
+        const id = e.target.dataset.id_curso;
+        try {
+            const response = await fetch(`/api/matriculas`, {
+                method: 'POST',
+                credentials: "include",
+                headers: { 'Content-Type': 'application/json' },
+                body:JSON.stringify({ id_curso: id })
+            });
+
+            const json = await response.json();
+
+            if(response.ok){
+                console.log(json.mensaje);
+                location.reload();
+                return;
+            }
+
+            console.log(json.error);
+        } catch (error) {
+            console.error("Error:", error.message);
+        }
+    }
+} )
+

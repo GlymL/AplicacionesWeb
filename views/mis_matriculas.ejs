@@ -48,6 +48,7 @@
                         </div>
                         <div class="btns">
                             <a href="/cursos/<%= cancelada.id_curso %>" class="btn btn-primary fw-bold">Ver detalles</a>
+                            <button class="btn btn-success fw-bold btn-reactivar" data-id_curso="<%= cancelada.id_curso %>">Reactivar</button> 
                         </div>
                     </div>
                 <% }); } else { %>

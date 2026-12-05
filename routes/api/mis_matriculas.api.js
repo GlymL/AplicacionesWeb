@@ -12,7 +12,6 @@ router.get("/", async (req, res) => {
 router.post("/", async (req, res) => {
 
     try{
-        // ! TODO comoprobar que la matrícula no exista antes
         const session = req.session.user;
         const body = req.body;
 
@@ -37,27 +36,45 @@ router.post("/", async (req, res) => {
     }
 })
 
-router.delete("/", async (req, res) =>{
+router.put("/", async (req, res) => {
+    try {
 
-    try{
-        const body = req.body;
+        const user = req.session?.user;
 
-        const existe = await pool.query("SELECT id_matricula FROM matriculas WHERE id_matricula = ?", body.id_matricula);
-        if(existe == undefined)
-            throw new Error("Esta matrícula no existe");
+        if (!user) {
+            return res.status(401).json({ ok: false, error: "No hay sesión iniciada" });
+        }
 
-        console.log(existe);
-        
-        await pool.query("UPDATE matriculas SET estado = 'cancelada' WHERE id_matricula = ?", body.id_matricula);
+        const { id } = user;
+        const { id_curso } = req.body;
 
-        res.status(204).send();
+        if (!id_curso) {
+            return res.status(400).json({ ok: false, error: "Falta id_curso" });
+        }
 
-    }catch (error){
-        console.error("Error borrando matricula:", error);
-        res.status(500).send("Error borrando matriculas");
+        console.log([id_curso, id]);
+
+        const existe = await pool.query(
+            "SELECT id_matricula FROM matriculas WHERE id_curso = ? AND id_usuario = ?",
+            [id_curso, id]
+        );
+
+        if (existe.length === 0) {
+            return res.status(404).json({ ok: false, error: "Esta matrícula no existe" });
+        }
+
+        console.log(existe[0].id_matricula);
+
+        await pool.query(
+            "UPDATE matriculas SET estado = 'cancelada' WHERE id_matricula = ?",
+            [existe[0].id_matricula]
+        );
+
+        return res.status(200).json({ ok: true, mensaje: "Matrícula cancelada" });
+    } catch (error) {
+        console.error("Error cancelando matrícula:", error);
+        return res.status(500).json({ ok: false, error: "Error cancelando matrícula" });
     }
-
-})
-
+});
 
 module.exports = router;

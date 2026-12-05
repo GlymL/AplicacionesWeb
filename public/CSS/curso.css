@@ -7,7 +7,7 @@ h1 {
 .detalleCurso {
     margin: 1.5rem auto;
     width: 95%;
-    max-width: 1100px;
+    max-width: 1500px;
 }
 
 .volver {
@@ -103,7 +103,7 @@ h1 {
 
 
 .docente .foto {
-    height: 250px;
+    height: 500px;
 }
 
 .docente .interior {

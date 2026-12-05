@@ -70,7 +70,7 @@ router.get("/cursos/modificar/:id", async (req, res) => {
             curso: cursos[0],
             docentes,
             aulas,
-            num_matriculados: matriculados[0].num_matriculados
+            num_matriculados: matriculados[0]?.num_matriculados ?? 0
         }
     );
     } catch (error) {

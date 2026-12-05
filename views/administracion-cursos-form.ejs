@@ -11,10 +11,9 @@
         <%
             let totalMatriculados = 0;
             if (curso) {
-                totalMatriculados = num_matriculados;
+                totalMatriculados = num_matriculados || 0;
             }
 
-            // Formateamos fechas de MySQL (Date o string ISO) a YYYY-MM-DD para los inputs type="date"
             const formatDate = (fecha) => {
                 if (!fecha) return '';
                 if (fecha instanceof Date) return fecha.toISOString().split('T')[0];
@@ -23,10 +22,11 @@
         %>
 
         <form id="form-curso" 
-            action="<%= curso ? `/cursos/modificar/${curso.id_curso}` : '/cursos/crear' %>" 
-            method="POST" 
-            enctype="multipart/form-data"
-            data-matriculados="<%= totalMatriculados %>">
+            data-curso-id="<%= curso ? curso.id_curso : '' %>"
+            data-matriculados="<%= totalMatriculados %>"
+            enctype="multipart/form-data">
+
+            <div id="alerta-formulario" class="alert d-none mb-3" role="alert"></div>
 
             <% if (curso) { %>
                 <div class="alert alert-info mb-3" role="alert">
@@ -112,28 +112,29 @@
                 </div>
             </div>
 
-            <div class="fila-doble">
+            <div class="<%= curso ? 'fila-doble' : '' %>">
                 <div class="mb-3">
-                    <label for="imagen" class="form-label">Imagen del curso</label>
-                    <input type="file" class="form-control" id="imagen" name="imagen" accept="image/*">
+                    <label for="img" class="form-label">Imagen del curso</label>
+                    <input type="file" class="form-control" id="img" name="img" accept="image/*">
                     <% if (curso && curso.imagen) { %>
                         <div class="form-text">Imagen actual: <strong><%= curso.imagen %></strong> (Sube una nueva solo si deseas reemplazarla)</div>
                     <% } %>
                 </div>
 
-                <div class="mb-3">
-                    <label for="estado" class="form-label">Estado *</label>
-                    <select class="form-select" id="estado" name="estado" required>
-                        <option value="activo" <%= (!curso || curso.estado === 'activo') ? 'selected' : '' %>>Activo</option>
-                        <option value="inactivo" <%= (curso && curso.estado === 'inactivo') ? 'selected' : '' %>>Inactivo</option>
-                        <option value="borrador" <%= (curso && curso.estado === 'borrador') ? 'selected' : '' %>>Borrador</option>
-                    </select>
-                </div>
+                <% if (curso) { %>
+                    <div class="mb-3">
+                        <label for="estado" class="form-label">Estado *</label>
+                        <select class="form-select" id="estado" name="estado" required>
+                            <option value="activo" <%= curso.estado === 'activo' ? 'selected' : '' %>>Activo</option>
+                            <option value="inactivo" <%= curso.estado === 'inactivo' ? 'selected' : '' %>>Inactivo</option>
+                        </select>
+                    </div>
+                <% } %>
             </div>
 
             <div class="contenedor-botones">
                 <a href="/administracion" class="btn btn-secondary">Cancelar</a>
-                <button type="submit" class="btn btn-primary"><%= curso ? 'Guardar cambios' : 'Crear curso' %></button>
+                <button type="submit" id="btn-guardar" class="btn btn-primary"><%= curso ? 'Guardar cambios' : 'Crear curso' %></button>
             </div>
 
         </form>

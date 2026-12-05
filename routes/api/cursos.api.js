@@ -12,13 +12,13 @@ router.get("/", async (req, res) => {
         if ( query['search'] != undefined ){
             const search = query['search'];
             
-            const cursos = await pool.query("SELECT c.id_curso, c.id_docente, c.id_aula, c.nombre AS curso_nombre, c.descripcion, c.fecha_inicio, c.fecha_fin, c.horario, c.plazas, COUNT(m.id_matricula) AS num_matriculas, c.imagen, c.estado, a.nombre AS aula_nombre, a.edificio, a.planta FROM cursos c JOIN aulas a ON c.id_aula = a.id_aula LEFT JOIN matriculas m ON c.id_curso = m.id_curso  WHERE c.estado = 'activo' AND m.estado = 'activa' AND c.nombre LIKE ? GROUP BY m.id_curso;", [`%`+search+`%`]);
+            const cursos = await pool.query("SELECT c.id_curso, c.id_docente, c.id_aula, c.nombre AS curso_nombre, c.descripcion, c.fecha_inicio, c.fecha_fin, c.horario, c.plazas, COUNT(m.id_matricula) AS num_matriculas, c.imagen, c.estado, a.nombre AS aula_nombre, a.edificio, a.planta FROM cursos c JOIN aulas a ON c.id_aula = a.id_aula LEFT JOIN matriculas m ON c.id_curso = m.id_curso AND c.estado = 'activo' WHERE m.estado = 'activa' AND c.nombre LIKE ? GROUP BY m.id_curso;", [`%`+search+`%`]);
             return res.status(200).json({
                 titulo: "Cursos",
                 cursos: cursos
             });   
         }else {
-            const cursos = await pool.query("SELECT c.id_curso, c.id_docente, c.id_aula, c.nombre AS curso_nombre, c.descripcion, c.fecha_inicio, c.fecha_fin, c.horario, c.plazas, COUNT(m.id_matricula) AS num_matriculas, c.imagen, c.estado, a.nombre AS aula_nombre, a.edificio, a.planta FROM cursos c JOIN aulas a ON c.id_aula = a.id_aula LEFT JOIN matriculas m ON c.id_curso = m.id_curso  WHERE c.estado = 'activo' AND m.estado = 'activa' GROUP BY m.id_curso;");
+            const cursos = await pool.query("SELECT c.id_curso, c.id_docente, c.id_aula, c.nombre AS curso_nombre, c.descripcion, c.fecha_inicio, c.fecha_fin, c.horario, c.plazas, COUNT(m.id_matricula) AS num_matriculas, c.imagen, c.estado, a.nombre AS aula_nombre, a.edificio, a.planta FROM cursos c JOIN aulas a ON c.id_aula = a.id_aula LEFT JOIN matriculas m ON c.id_curso = m.id_curso AND m.estado = 'activa' WHERE c.estado = 'activo' GROUP BY c.id_curso;");
             return res.status(200).json({ ok: true, cursos: cursos });
         }
     } catch (error) {

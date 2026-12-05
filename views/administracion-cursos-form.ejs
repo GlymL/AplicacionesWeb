@@ -1,0 +1,145 @@
+<html lang="es">
+
+<%- include('./partials/head') %>
+
+<body>
+    <%- include('./partials/nav') %>
+
+    <main class="main-docentes">
+        <h1><% if(curso) { %>Modificar<% } else { %>Crear<% } %> Curso</h1>
+
+        <%
+            let totalMatriculados = 0;
+            if (curso) {
+                totalMatriculados = num_matriculados || 0;
+            }
+
+            const formatDate = (fecha) => {
+                if (!fecha) return '';
+                if (fecha instanceof Date) return fecha.toISOString().split('T')[0];
+                return String(fecha).split('T')[0];
+            };
+        %>
+
+        <form id="form-curso" 
+            data-curso-id="<%= curso ? curso.id_curso : '' %>"
+            data-matriculados="<%= totalMatriculados %>"
+            enctype="multipart/form-data">
+
+            <div id="alerta-formulario" class="alert d-none mb-3" role="alert"></div>
+
+            <% if (curso) { %>
+                <div class="alert alert-info mb-3" role="alert">
+                    Actualmente hay <strong><%= totalMatriculados %></strong> alumno(s) matriculado(s) de forma activa en este curso. 
+                    Las aulas con capacidad inferior y el número mínimo de plazas están restringidos a esta cifra.
+                </div>
+            <% } %>
+            
+            <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre del curso *</label>
+                <input type="text" class="form-control" id="nombre" name="nombre" 
+                    value="<%= curso ? curso.nombre : '' %>" required maxlength="255">
+            </div>
+
+            <div class="mb-3">
+                <label for="descripcion" class="form-label">Descripción *</label>
+                <textarea class="form-control" id="descripcion" name="descripcion" rows="4" required><%= curso ? curso.descripcion : '' %></textarea>
+            </div>
+
+            <div class="fila-doble">
+                <div class="mb-3">
+                    <label for="id_docente" class="form-label">Docente *</label>
+                    <select class="form-select" id="id_docente" name="id_docente" required>
+                        <option value="" disabled <%= !curso ? 'selected' : '' %>>Selecciona un docente</option>
+                        <% if (docentes && docentes.length > 0) { %>
+                            <% docentes.forEach(docente => { %>
+                                <option value="<%= docente.id_docente %>" <%= (curso && curso.id_docente == docente.id_docente) ? 'selected' : '' %>>
+                                    <%= docente.nombre %>
+                                </option>
+                            <% }) %>
+                        <% } %>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_aula" class="form-label">Aula *</label>
+                    <select class="form-select" id="id_aula" name="id_aula" required>
+                        <option value="" disabled <%= !curso ? 'selected' : '' %>>Selecciona un aula</option>
+                        <% if (aulas && aulas.length > 0) { %>
+                            <% aulas.forEach(aula => { %>
+                                <% const sinEspacio = curso && (aula.capacidad < totalMatriculados); %>
+                                <option value="<%= aula.id_aula %>" 
+                                        data-capacidad="<%= aula.capacidad %>"
+                                        <%= (curso && curso.id_aula == aula.id_aula) ? 'selected' : '' %>
+                                        <%= sinEspacio ? 'disabled' : '' %>>
+                                    <%= aula.nombre %> - <%= aula.edificio %> (Planta <%= aula.planta %> | Cap: <%= aula.capacidad %>)<%= sinEspacio ? ' - [Capacidad insuficiente]' : '' %>
+                                </option>
+                            <% }) %>
+                        <% } %>
+                    </select>
+                </div>
+            </div>
+
+            <div class="fila-doble">
+                <div class="mb-3">
+                    <label for="fecha_inicio" class="form-label">Fecha de inicio *</label>
+                    <input type="date" class="form-control" id="fecha_inicio" name="fecha_inicio" 
+                        value="<%= curso ? formatDate(curso.fecha_inicio) : '' %>" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="fecha_fin" class="form-label">Fecha de fin *</label>
+                    <input type="date" class="form-control" id="fecha_fin" name="fecha_fin" 
+                        value="<%= curso ? formatDate(curso.fecha_fin) : '' %>" required>
+                </div>
+            </div>
+
+            <div class="fila-doble">
+                <div class="mb-3">
+                    <label for="horario" class="form-label">Horario *</label>
+                    <input type="text" class="form-control" id="horario" name="horario" 
+                        value="<%= curso ? curso.horario : '' %>" 
+                        placeholder="Ej: Lunes y Miércoles de 10:00 a 12:00" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="plazas" class="form-label">
+                        Plazas disponibles * <% if (curso && totalMatriculados > 0) { %><span class="text-muted">(Mín. <%= totalMatriculados %>)</span><% } %>
+                    </label>
+                    <input type="number" class="form-control" id="plazas" name="plazas" 
+                        min="<%= curso && totalMatriculados > 0 ? totalMatriculados : 1 %>" 
+                        value="<%= curso ? curso.plazas : '' %>" required>
+                </div>
+            </div>
+
+            <div class="<%= curso ? 'fila-doble' : '' %>">
+                <div class="mb-3">
+                    <label for="img" class="form-label">Imagen del curso</label>
+                    <input type="file" class="form-control" id="img" name="img" accept="image/*">
+                    <% if (curso && curso.imagen) { %>
+                        <div class="form-text">Imagen actual: <strong><%= curso.imagen %></strong> (Sube una nueva solo si deseas reemplazarla)</div>
+                    <% } %>
+                </div>
+
+                <% if (curso) { %>
+                    <div class="mb-3">
+                        <label for="estado" class="form-label">Estado *</label>
+                        <select class="form-select" id="estado" name="estado" required>
+                            <option value="activo" <%= curso.estado === 'activo' ? 'selected' : '' %>>Activo</option>
+                            <option value="inactivo" <%= curso.estado === 'inactivo' ? 'selected' : '' %>>Inactivo</option>
+                        </select>
+                    </div>
+                <% } %>
+            </div>
+
+            <div class="contenedor-botones">
+                <a href="/administracion" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" id="btn-guardar" class="btn btn-primary"><%= curso ? 'Guardar cambios' : 'Crear curso' %></button>
+            </div>
+
+        </form>
+    </main>
+
+    <%- include('./partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,33 @@
+main {
+    margin-bottom: 1rem;
+}
+
+h1 {
+    margin: 1rem 0;
+    text-align: center;
+}
+
+#form-curso {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.fila-doble {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.contenedor-botones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .fila-doble {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}

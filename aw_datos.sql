@@ -22,21 +22,21 @@ SET NAMES utf8mb4;
 START TRANSACTION;
 
 -- 1. USUARIOS: 2 administradores y 12 alumnos (claves en texto claro SOLO para el laboratorio)
-INSERT INTO usuarios (id_usuario, nombre, email, password, rol, fecha_registro, activo) VALUES
-(1, 'Laura Méndez', 'laura.mendez@cforma.test', 'Aula2026!', 'admin', '2026-11-01 10:00:00', 1),
-(2, 'Carlos Ortega', 'carlos.ortega@cforma.test', 'Aula2026!', 'admin', '2026-11-01 10:00:00', 1),
-(101, 'Daniel Ruiz', 'daniel.ruiz@cforma.test', 'Aula2026!', 'alumno', '2026-11-02 10:00:00', 1),
-(102, 'Lucía Torres', 'lucia.torres@cforma.test', 'Aula2026!', 'alumno', '2026-11-02 10:00:00', 1),
-(103, 'Sergio Martín', 'sergio.martin@cforma.test', 'Aula2026!', 'alumno', '2026-11-02 10:00:00', 1),
-(104, 'Nuria Morales', 'nuria.morales@cforma.test', 'Aula2026!', 'alumno', '2026-11-02 10:00:00', 1),
-(105, 'Hugo Romero', 'hugo.romero@cforma.test', 'Aula2026!', 'alumno', '2026-11-02 10:00:00', 1),
-(106, 'Marta Castro', 'marta.castro@cforma.test', 'Aula2026!', 'alumno', '2026-11-02 10:00:00', 1),
-(107, 'Sara Jiménez', 'sara.jimenez@cforma.test', 'Aula2026!', 'alumno', '2026-11-02 10:00:00', 1),
-(108, 'Álvaro Díaz', 'alvaro.diaz@cforma.test', 'Aula2026!', 'alumno', '2026-11-02 10:00:00', 1),
-(109, 'Claudia López', 'claudia.lopez@cforma.test', 'Aula2026!', 'alumno', '2026-11-02 10:00:00', 1),
-(110, 'David Molina', 'david.molina@cforma.test', 'Aula2026!', 'alumno', '2026-11-02 10:00:00', 1),
-(111, 'Elena Navarro', 'elena.navarro@cforma.test', 'Aula2026!', 'alumno', '2026-11-02 10:00:00', 1),
-(112, 'Pablo Prieto', 'pablo.prieto@cforma.test', 'Aula2026!', 'alumno', '2026-11-02 10:00:00', 1);
+INSERT INTO usuarios (id_usuario, nombre, email, password, rol, foto, fecha_registro, activo) VALUES
+(1, 'Laura Méndez', 'laura.mendez@cforma.test', 'Aula2026!', 'admin', NULL, '2026-11-01 10:00:00', 1),
+(2, 'Carlos Ortega', 'carlos.ortega@cforma.test', 'Aula2026!', 'admin', NULL, '2026-11-01 10:00:00', 1),
+(101, 'Daniel Ruiz', 'daniel.ruiz@cforma.test', 'Aula2026!', 'alumno', 'img/Usuarios/alumno01.png', '2026-11-02 10:00:00', 1),
+(102, 'Lucía Torres', 'lucia.torres@cforma.test', 'Aula2026!', 'alumno', 'img/Usuarios/alumno02.png', '2026-11-02 10:00:00', 1),
+(103, 'Sergio Martín', 'sergio.martin@cforma.test', 'Aula2026!', 'alumno', 'img/Usuarios/alumno03.png', '2026-11-02 10:00:00', 1),
+(104, 'Nuria Morales', 'nuria.morales@cforma.test', 'Aula2026!', 'alumno', 'img/Usuarios/alumno04.png', '2026-11-02 10:00:00', 1),
+(105, 'Hugo Romero', 'hugo.romero@cforma.test', 'Aula2026!', 'alumno', 'img/Usuarios/alumno05.png', '2026-11-02 10:00:00', 1),
+(106, 'Marta Castro', 'marta.castro@cforma.test', 'Aula2026!', 'alumno', 'img/Usuarios/alumno06.png', '2026-11-02 10:00:00', 1),
+(107, 'Sara Jiménez', 'sara.jimenez@cforma.test', 'Aula2026!', 'alumno', 'img/Usuarios/alumno07.png', '2026-11-02 10:00:00', 1),
+(108, 'Álvaro Díaz', 'alvaro.diaz@cforma.test', 'Aula2026!', 'alumno', 'img/Usuarios/alumno08.png', '2026-11-02 10:00:00', 1),
+(109, 'Claudia López', 'claudia.lopez@cforma.test', 'Aula2026!', 'alumno', 'img/Usuarios/alumno09.png', '2026-11-02 10:00:00', 1),
+(110, 'David Molina', 'david.molina@cforma.test', 'Aula2026!', 'alumno', 'img/Usuarios/alumno10.png', '2026-11-02 10:00:00', 1),
+(111, 'Elena Navarro', 'elena.navarro@cforma.test', 'Aula2026!', 'alumno', 'img/Usuarios/alumno11.png', '2026-11-02 10:00:00', 1),
+(112, 'Pablo Prieto', 'pablo.prieto@cforma.test', 'Aula2026!', 'alumno', 'img/Usuarios/alumno12.png', '2026-11-02 10:00:00', 1);
 
 -- 2. DOCENTES: foto según posición del tablero asset_docentes.png
 INSERT INTO docentes (id_docente, nombre, email, especialidad, telefono, foto, activo) VALUES

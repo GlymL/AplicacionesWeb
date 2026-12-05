@@ -68,3 +68,18 @@ table tbody .estado svg.danger{
 table tbody .estado svg.success{
     fill: var(--secondary);
 }
+
+table .actions {
+    display: flex;
+    align-items: center;
+}
+
+table .actions button + button {
+    margin-left: .5rem;
+}
+
+#crear {
+    display: block;
+    margin: auto;
+    margin-right: 0;
+}

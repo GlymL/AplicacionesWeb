@@ -14,7 +14,7 @@ router.get("/", async (req, res) => {
 
 router.get("/cursos", async (req, res) => {
     try {
-        const cursos = await pool.query("SELECT c.id_curso, c.nombre AS curso_nombre, d.nombre AS docente_nombre, a.nombre AS aula_nombre, a.edificio, a.planta, c.fecha_inicio, c.fecha_fin, c.horario, c.plazas, COUNT(m.id_matricula) AS num_matriculas, c.estado FROM cursos c JOIN docentes d ON c.id_docente = d.id_docente JOIN aulas a ON c.id_aula = a.id_aula LEFT JOIN matriculas m ON c.id_curso = m.id_curso WHERE m.estado = 'activa' GROUP BY id_curso;");
+        const cursos = await pool.query("SELECT c.id_curso, c.nombre AS curso_nombre, d.nombre AS docente_nombre, a.nombre AS aula_nombre, a.edificio, a.planta, c.fecha_inicio, c.fecha_fin, c.horario, c.plazas, COUNT(m.id_matricula) AS num_matriculas, c.estado FROM cursos c JOIN docentes d ON c.id_docente = d.id_docente JOIN aulas a ON c.id_aula = a.id_aula LEFT JOIN matriculas m ON c.id_curso = m.id_curso GROUP BY id_curso;");
         
         return res.status(200).render("administracion-cursos",
         {

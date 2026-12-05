@@ -60,7 +60,7 @@ router.get("/cursos/modificar/:id", async (req, res) => {
 
         const docentes = await pool.query("SELECT id_docente, nombre FROM docentes WHERE activo = 1;");
         const aulas = await pool.query("SELECT id_aula, nombre, edificio, planta, capacidad FROM aulas WHERE estado = 'activa'");
-        const matriculados = await pool.query("SELECT COUNT(id_matricula) FROM matriculas WHERE estado = 'activa' AND id_curso = ? GROUP BY id_curso;", [id_curso]);
+        const matriculados = await pool.query("SELECT COUNT(id_matricula) AS num_matriculados FROM matriculas WHERE estado = 'activa' AND id_curso = ? GROUP BY id_curso;", [id_curso]);
 
         return res.status(200).render("administracion-cursos-form",
         {
@@ -70,7 +70,7 @@ router.get("/cursos/modificar/:id", async (req, res) => {
             curso: cursos[0],
             docentes,
             aulas,
-            matriculados
+            num_matriculados: matriculados[0].num_matriculados
         }
     );
     } catch (error) {

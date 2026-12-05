@@ -20,8 +20,57 @@ router.get("/cursos", async (req, res) => {
         {
             titulo: "Administracion - Cursos",
             css: "administracion-table.css",
-            js: null,
+            js: "administracion-cursos.js",
             cursos
+        }
+    );
+    } catch (error) {
+        return res.status(500).json({ ok: false, redirect: "/administracion" });
+    }
+});
+
+router.get("/cursos/crear", async (req, res) => {
+    try {
+        const docentes = await pool.query("SELECT id_docente, nombre FROM docentes WHERE estado = 1;");
+        const aulas = await pool.query("SELECT id_aula, nombre, edificio, planta, capacidad FROM aulas WHERE estado = 'activa'");
+
+        return res.status(200).render("administracion-cursos-form",
+        {
+            titulo: "Administracion - Crear curso",
+            css: "administracion-cursos-crear.css",
+            js: "administracion-cursos-crear.js",
+            curso: null,
+            docentes,
+            aulas
+        }
+    );
+    } catch (error) {
+        return res.status(500).json({ ok: false, redirect: "/administracion" });
+    }
+});
+
+router.get("/cursos/modificar", async (req, res) => {
+    const id_curso = req.body.id_curso;
+    
+    try {
+        const cursos = await pool.query("SELECT id_curso, id_docente, id_aula, nombre, descripcion, fecha_inicio, fecha_fin, horario, plazas, imagen, estado FROM cursos WHERE id_curso = ?;", [id_curso]);
+
+        if(cursos.length != 1)
+            return res.status(400).json({ ok: false, redirect: "/administracion" });
+
+        const docentes = await pool.query("SELECT id_docente, nombre FROM docentes WHERE estado = 1;");
+        const aulas = await pool.query("SELECT id_aula, nombre, edificio, planta, capacidad FROM aulas WHERE estado = 'activa'");
+        const matriculados = await pool.query("SELECT COUNT(id_matriculas) FROM matriculas WHERE estado = 'activa' AND id_curso = ? GROUP BY id_curso;", [id_curso]);
+
+        return res.status(200).render("administracion-cursos-form",
+        {
+            titulo: "Administracion - Crear curso",
+            css: "administracion-cursos-crear.css",
+            js: "administracion-cursos-crear.js",
+            curso: cursos[0],
+            docentes,
+            aulas,
+            matriculados
         }
     );
     } catch (error) {

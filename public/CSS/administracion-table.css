@@ -78,8 +78,9 @@ table .actions button + button {
     margin-left: .5rem;
 }
 
-#crear {
+.crear {
     display: block;
     margin: auto;
     margin-right: 0;
+    width: fit-content;
 }

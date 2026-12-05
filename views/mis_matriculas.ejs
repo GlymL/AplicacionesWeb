@@ -11,7 +11,7 @@
         <div class="matriculas">
             <div class="activas">
                 <h2>Matriculas Activas</h2>
-                <% if(matriculas_activas) {
+                <% if(matriculas_activas && matriculas_activas.length > 0) {
                     matriculas_activas.forEach(activa => { %>
                     <div class="card">
                         <img src="<%= activa.imagen %>" alt="Curso <% activa.id_curso %>">
@@ -29,13 +29,13 @@
                     </div>
                 <% }); } else { %>
                     <div class="card">
-                        <p>No estas matriculado en ningún curso.</p>
+                        <p class="center">No estas matriculado en ningún curso.</p>
                     </div>
                 <% } %>
             </div>
             <div class="canceladas">
                 <h2>Matriculas Canceladas</h2>
-                <% if(matriculas_canceladas) {
+                <% if(matriculas_canceladas && matriculas_activas.length > 0) {
                     matriculas_canceladas.forEach(cancelada => { %>
                     <div class="card">
                         <img src="<%= cancelada.imagen %>" alt="Curso <% cancelada.id_curso %>">
@@ -53,7 +53,7 @@
                     </div>
                 <% }); } else { %>
                     <div class="card">
-                        <p>No has cancelado ninguna matricula.</p>
+                        <p class="center">No has cancelado ninguna matricula.</p>
                     </div>
                 <% } %>
             </div>

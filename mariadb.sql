@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
     email            VARCHAR(150) NOT NULL,
     password         VARCHAR(255) NOT NULL,
     rol              ENUM('alumno', 'admin') NOT NULL DEFAULT 'alumno',
+    foto             VARCHAR(255) NULL,
     fecha_registro   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     activo           BOOLEAN NOT NULL DEFAULT TRUE,
     CONSTRAINT pk_usuarios PRIMARY KEY (id_usuario),
@@ -72,7 +73,6 @@ CREATE TABLE IF NOT EXISTS cursos (
     plazas           INT UNSIGNED NOT NULL,
     imagen           VARCHAR(255) NULL,
     estado           ENUM('activo', 'inactivo') NOT NULL DEFAULT 'activo',
-    foto              VARCHAR(255) NULL,
     CONSTRAINT pk_cursos PRIMARY KEY (id_curso),
     CONSTRAINT fk_cursos_docentes FOREIGN KEY (id_docente)
         REFERENCES docentes (id_docente)

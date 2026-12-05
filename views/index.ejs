@@ -24,7 +24,54 @@
                     <a class="btn btn-primary fw-bold" href="/signup">Registrarse</a>
                 </div>
             <% } %>
-        </div>
+            <% if (user) { %>
+            <div class="inicioUsuario">
+
+                <section class="ultimosCursos">
+                    <h2>Últimos cursos</h2>
+
+                    <% if (matriculas && matriculas.length > 0) { %>
+                        <div class="lista">
+                            <% matriculas.forEach(matricula => { %>
+                                <div class="card">
+                                    <img src="/<%= matricula.imagen %>" alt="<%= matricula.nombre %>">
+                                    <div class="curso">
+                                        <h3><a href="/cursos/<%= matricula.id_curso %>"><%= matricula.nombre %></a></h3>
+                                        <p class="badge fechas">
+                                            Duración: <%= new Date(matricula.fecha_inicio).toLocaleDateString("es-ES") %>
+                                            al <%= new Date(matricula.fecha_fin).toLocaleDateString("es-ES") %>
+                                        </p>
+                                        <p class="badge horario">Horario: <%= matricula.horario %></p>
+                                        <p class="descripcion"><%= matricula.descripcion %></p>
+                                        <p class="matriculado">
+                                            Matriculado: <%= new Date(matricula.fecha_matricula).toLocaleDateString("es-ES") %>
+                                        </p>
+                                    </div>
+                                </div>
+                            <% }) %>
+                        </div>
+                    <% } else { %>
+                        <p class="vacio">Todavía no estás matriculado en ningún curso.</p>
+                    <% } %>
+                </section>
+
+                <aside class="perfilUsuario">
+                    <h2>Mi perfil</h2>
+
+                    <div class="perfil">
+                        <div class="avatar"><%= user.nombre.charAt(0).toUpperCase() %></div>
+                        <h3><%= user.nombre %></h3>
+                        <span class="badge rol"><%= user.rol %></span>
+                    </div>
+
+                    <div class="datosUsuario">
+                            <strong>Email</strong>
+                            <p><%= user.email %></p>
+                    </div>
+                </aside>
+
+            </div>
+        <% } %>
     </main>
 
     <%- include('./partials/footer') %>

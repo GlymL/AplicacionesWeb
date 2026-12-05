@@ -91,8 +91,6 @@ const mis_matriculasAPI = require("./routes/api/mis_matriculas.api");
 const administracionRoutes = require("./routes/administracion.web");
 const administracionAPI = require("./routes/api/administracion.api");
 
-const accesibilidadRoutes = require("./routes/accesibilidad.web");
-
 
 // usamos las rutas de / para las vistas y las /api para las de API REST
 //app.use("/", authRoutes) -> para el login
@@ -114,8 +112,6 @@ app.use("/api/matriculas", isAuthenticated, mis_matriculasAPI);
 
 app.use("/administracion", isAuthenticated, isAdmin, administracionRoutes);
 app.use("/api/administracion", isAuthenticated, isAdmin, administracionAPI);
-
-app.use("/accesibilidad", isAuthenticated, accesibilidadRoutes);
 
 // Para paginas que no existe
 app.use((req, res) => {

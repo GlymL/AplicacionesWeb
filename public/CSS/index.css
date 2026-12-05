@@ -1,3 +1,4 @@
+/* ---------- GENERAL ---------- */
 main {
     padding-bottom: 1rem;
 }
@@ -7,6 +8,7 @@ h1, h2 {
     text-align: center;
 }
 
+/* ---------- SIN SESIÓN ---------- */
 .banner {
     width: 100%;
 }
@@ -16,4 +18,193 @@ h1, h2 {
     display: flex;
     justify-content: center;
     gap: 1rem;
+}
+
+/* ---------- LAYOUT (cursos + usuario) ---------- */
+.inicioUsuario {
+    margin: 1.5rem auto;
+    width: 95%;
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: var(--spacing);
+    align-items: start;
+}
+
+.inicioUsuario h2 {
+    margin-top: 0;
+}
+
+/* ---------- SECCIÓN CURSOS ---------- */
+.ultimosCursos {
+    min-width: 0;
+}
+
+.ultimosCursos h2 {
+    margin-bottom: 1rem;
+}
+
+.ultimosCursos .vacio {
+    text-align: center;
+}
+
+/* ---------- LISTA ---------- */
+.ultimosCursos .lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--spacing);
+}
+
+/* ---------- CARTAS ---------- */
+.ultimosCursos .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+    border: 1px solid var(--border-dark);
+    border-radius: 0;
+    overflow: hidden;
+}
+
+.ultimosCursos .card img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.ultimosCursos .curso {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.ultimosCursos .curso h3 {
+    margin-bottom: .75rem;
+    font-size: 1.25rem;
+}
+
+.ultimosCursos .curso h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.ultimosCursos .curso h3 a:hover {
+    text-decoration: underline;
+}
+
+.ultimosCursos .curso p {
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+/* ---------- BADGES ---------- */
+.ultimosCursos .badge {
+    margin: 0 0 .5rem;
+    width: fit-content;
+    border-radius: 5rem;
+    color: var(--text);
+    white-space: normal;
+    text-align: left;
+}
+
+.ultimosCursos .fechas {
+    background: var(--accent);
+}
+
+.ultimosCursos .horario {
+    background: var(--secondary);
+}
+
+/* ---------- TEXTO ---------- */
+.ultimosCursos .descripcion {
+    margin: .5rem 0 1rem;
+}
+
+.ultimosCursos .matriculado {
+    margin: auto 0 0;
+    font-weight: bold;
+}
+
+/* ---------- ASIDE USUARIO ---------- */
+.perfilUsuario {
+    background: var(--background);
+    border: 1px solid var(--border-dark);
+    padding: 1rem;
+    position: sticky;
+    top: 1rem;
+}
+
+.perfilUsuario h2 {
+    margin-bottom: 1rem;
+}
+
+.perfilUsuario .perfil {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .5rem;
+}
+
+.perfilUsuario .avatar {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--text);
+    font-size: 2rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.perfilUsuario h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    text-align: center;
+}
+
+.perfilUsuario .rol {
+    border-radius: 5rem;
+    background: var(--secondary);
+    color: var(--text);
+    text-transform: capitalize;
+}
+
+/* ---------- DATOS DEL USUARIO ---------- */
+.perfilUsuario .datosUsuario {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+}
+
+.perfilUsuario .datosUsuario p {
+    margin: 0;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 992px) {
+    .inicioUsuario {
+        grid-template-columns: 1fr;
+    }
+
+    .perfilUsuario {
+        position: static;
+        order: -1;
+    }
+}
+
+@media (max-width: 576px) {
+    .ultimosCursos .lista {
+        grid-template-columns: 1fr;
+    }
+
+    .ultimosCursos .card img {
+        height: 160px;
+    }
 }

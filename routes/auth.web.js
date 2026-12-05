@@ -3,9 +3,22 @@ const { pool } = require("../DB/mariadb");
 const router = express.Router();
 
 router.get("/", async (req, res) => {
-    res.status(200).render("index", {
-        css: "index.css"
-    });
+    
+    const session = req.session.user;
+    if(typeof session == "undefined")
+        return res.status(200).render("index", {
+            css: "index.css"
+        });
+    else{
+       const matriculas = await pool.query(`SELECT c.id_curso, c.nombre, c.descripcion, c.imagen, c.fecha_inicio, c.fecha_fin, c.horario, m.fecha_matricula, m.estado FROM matriculas m JOIN cursos c ON m.id_curso = c.id_curso WHERE m.id_usuario = ? AND m.estado = 'activa' ORDER BY m.fecha_matricula DESC LIMIT 3`, [session.id]);
+        
+        return res.status(200).render("index", {
+            css: "index.css",
+            matriculas: matriculas
+        });
+    
+    }
+
 });
 
 router.get("/signup", async (req, res) => {

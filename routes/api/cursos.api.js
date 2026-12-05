@@ -34,7 +34,6 @@ router.get("/:id", async (req, res) => {
         let id_curso = req.params.id;
         console.log(id_curso);
         const rows = await pool.query("SELECT c.id_curso, c.id_docente, c.id_aula, c.nombre AS curso_nombre, c.descripcion, c.fecha_inicio, c.fecha_fin, c.horario, c.plazas, c.imagen, c.estado, a.nombre AS aula_nombre, a.edificio, a.planta, d.nombre, d.email, d.telefono, d.especialidad, d.foto FROM cursos c JOIN aulas a ON c.id_aula = a.id_aula JOIN docentes d ON c.id_docente = d.id_docente WHERE c.id_curso = ?", [id_curso]);
-
         if(rows.length <= 0){
             return res.status(400).json({ ok: false, error: `No existe el curso con id ${id_curso}` });
         }
@@ -45,6 +44,7 @@ router.get("/:id", async (req, res) => {
         res.status(500).json({ ok: false, error: `Error loading curso con id ${id}` });
     }
 });
+
 
 router.post("/", subirImagen("img"), async (req, res) => {
     const { id_docente, id_aula, nombre, descripcion, fecha_inicio, fecha_fin, horario, plazas } = req.body;

@@ -5,7 +5,7 @@
     <%- include('./partials/nav') %>
 
     <main class="detalleCurso">
-        <a href="/cursos" class="btn btn-outline-secondary volver">← Volver a cursos</a>
+        <a href="/cursos" class="volver">← Volver a cursos</a>
 
         <h1><%= curso.curso_nombre %></h1>
 
@@ -35,6 +35,17 @@
                             <strong>Aula</strong>
                             <p><%= curso.aula_nombre %> · <%= curso.edificio %> · Planta <%= curso.planta %></p>
                         </div>
+                        <% if (user.rol != "admin") { %>
+                            <% if (!matricula) {%>
+                                <button class="btn btn-success fw-bold btn-inscribirse" data-id="<%= curso.id_curso %>"> Inscribirse al curso</button>
+                            <% } %>
+                            <% if (matricula && matricula.estado == "activa") {%>
+                                <button class="btn btn-danger fw-bold btn-cancelar" data-id="<%= curso.id_curso %>"> Cancelar matricula</button>
+                            <% } %>
+                            <% if (matricula && matricula.estado != "activa") { %>
+                                <button class="btn btn-success fw-bold btn-reactivar" data-id="<%= curso.id_curso %>"> Reactivar matricula</button>
+                            <% } %>
+                        <% } %>
                     </div>
                 </div>
             </article>

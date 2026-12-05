@@ -86,28 +86,3 @@ function printCursos(cursos){
 }
 
 const btns_incribirse = document.querySelectorAll(".btn-inscribirse");
-
-btns_incribirse.forEach( (btn_detalle) => {
-    btn_detalle.onclick = async (e) => {
-        const id = e.target.dataset.id;
-        try {
-            const response = await fetch(`/api/matriculas`, {
-                method: 'POST',
-                credentials: "include",
-                headers: { 'Content-Type': 'application/json' },
-                body:JSON.stringify({ id_curso: id })
-            });
-
-            const json = await response.json();
-
-            if(response.ok){
-                console.log(json.mensaje);
-                return;
-            }
-
-            console.log(json.error);
-        } catch (error) {
-            console.error("Error:", error.message);
-        }
-    }
-} )

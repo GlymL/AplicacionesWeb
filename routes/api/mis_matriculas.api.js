@@ -16,14 +16,19 @@ router.post("/", async (req, res) => {
         const body = req.body;
 
 
-        const existe = await pool.query("SELECT id_usuario, id_curso, estado FROM matriculas WHERE id_usuario = ? AND id_curso = ?", [session.id, body.id_curso]);
-        
-        if(existe.length != 0 && existe[0].estado == 'activa')
+        const existe = await pool.query("SELECT m.id_curso, m.estado AS matricula_estado, c.plazas, m.id_usuario, COUNT(m.id_matricula) AS num_matriculas, c.estado AS curso_estado FROM cursos c LEFT JOIN matriculas m ON c.id_curso = m.id_curso WHERE m.id_usuario = ? AND m.id_curso = ? GROUP BY m.id_curso;", [session.id, body.id_curso]);
+
+        if(existe.length != 0 && existe[0].matriculas_estado == 'activa')
             return res.status(400).json({ ok: false, error: "La matricula asociada a este curso ya existe y está activa" });
 
-        if(existe.length != 0 && existe[0].estado != "activa"){
+        if(existe[0].num_matriculas >= existe[0].plazas)
+            return res.status(400).json({ ok: false, error: "No hay plazas disponibles en este curso"});
+
+        else if(existe.length != 0 && existe[0].matriculas_estado != "activa"){
             await pool.query("UPDATE matriculas SET estado = 'activa' WHERE id_usuario = ? AND id_curso = ?", [session.id, body.id_curso]);
-            return res.status(200).json({ ok: true, mensaje: "La matricula ha sido reactivada" });
+            return res.status(200).json({ ok: true, 
+                mensaje: "La matricula ha sido reactivada" 
+            });
         }else
             await pool.query("INSERT INTO matriculas (id_usuario, id_curso, fecha_matricula, estado) VALUES (?, ?, NOW(), 'activa')", [session.id, body.id_curso]);
 

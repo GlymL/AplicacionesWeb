@@ -1,0 +1,144 @@
+
+h1 {
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.detalleCurso {
+    margin: 1.5rem auto;
+    width: 95%;
+    max-width: 1100px;
+}
+
+.volver {
+    display: inline-block;
+    margin-bottom: 1rem;
+    border-radius: 5rem;
+}
+
+
+.contenido {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--spacing);
+    align-items: start;
+}
+
+.panel {
+    background: var(--background);
+    border: 1px solid var(--border-dark);
+    overflow: hidden;
+}
+
+.panel .interior {
+    padding: 1rem;
+}
+
+.panel h2,
+.panel p {
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.panel img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+
+.panel .badge {
+    width: fit-content;
+    border-radius: 5rem;
+    color: var(--text);
+}
+
+.panel .badges {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.panel .horario {
+    background: var(--secondary);
+}
+
+.panel .fechas {
+    background: var(--accent);
+}
+
+.panel .estado {
+    border: 1px solid var(--border-dark);
+    background: transparent;
+    text-transform: capitalize;
+}
+
+
+.curso .portada {
+    height: 350px;
+}
+
+.curso .description {
+    margin-bottom: 1.5rem;
+}
+
+.curso .datos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing);
+}
+
+.curso .plazas,
+.curso .aula {
+    display: flex;
+    flex-direction: column;
+}
+
+.curso .plazas p,
+.curso .aula p {
+    margin: 0;
+}
+
+
+.docente .foto {
+    height: 250px;
+}
+
+.docente .interior {
+    text-align: center;
+}
+
+.docente h2 {
+    font-size: 1.5rem;
+}
+
+.docente .especialidad {
+    background: var(--secondary);
+}
+
+.docente .email {
+    margin: 1rem 0 .25rem;
+}
+
+.docente .telefono {
+    margin: 0;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+    .contenido {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .curso .portada {
+        height: 220px;
+    }
+
+    .curso .datos {
+        grid-template-columns: 1fr;
+    }
+}

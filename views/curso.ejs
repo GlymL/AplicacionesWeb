@@ -1,0 +1,57 @@
+<html lang="es">
+    <%- include('./partials/head') %>
+
+<body>
+    <%- include('./partials/nav') %>
+
+    <main class="detalleCurso">
+        <a href="/cursos" class="btn btn-outline-secondary volver">← Volver a cursos</a>
+
+        <h1><%= curso.curso_nombre %></h1>
+
+        <div class="contenido">
+
+            <!-- CURSO -->
+            <article class="panel curso">
+                <img src="/<%= curso.imagen %>" alt="<%= curso.curso_nombre %>" class="portada">
+
+                <div class="interior">
+                    <div class="badges">
+                        <span class="badge horario"><%= curso.horario %></span>
+                        <span class="badge fechas">
+                            <%= new Date(curso.fecha_inicio).toLocaleDateString("es-ES") %> –
+                            <%= new Date(curso.fecha_fin).toLocaleDateString("es-ES") %>
+                        </span>
+                    </div>
+
+                    <p class="description"><%= curso.descripcion %></p>
+
+                    <div class="datos">
+                        <div class="plazas">
+                            <strong>Plazas</strong>
+                            <p><%= curso.plazas %></p>
+                        </div>
+                        <div class="aula">
+                            <strong>Aula</strong>
+                            <p><%= curso.aula_nombre %> · <%= curso.edificio %> · Planta <%= curso.planta %></p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <aside class="panel docente">
+                <img src="/<%= curso.foto %>" alt="<%= curso.nombre %>" class="foto">
+
+                <div class="interior">
+                    <h2><%= curso.nombre %></h2>
+                    <span class="badge especialidad"><%= curso.especialidad %></span>
+                    <p class="email"><%= curso.email %></p>
+                    <p class="telefono"><%= curso.telefono %></p>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+</body>
+</html>
